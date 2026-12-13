@@ -140,7 +140,7 @@
   .carousel{position:relative;height:560px;perspective:1500px;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}
   .carousel:active{cursor:grabbing}
   .ring{position:absolute;left:50%;top:46%;width:230px;height:319px;margin:-160px 0 0 -115px;transform-style:preserve-3d;will-change:transform}
-  .slide{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(calc(var(--i) * 30deg)) translateZ(var(--rad,520px))}
+  .slide{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(calc(var(--i) * var(--step,30deg))) translateZ(var(--rad,520px))}
   .slide img{width:100%;height:100%;object-fit:contain;filter:hue-rotate(var(--h,0deg)) drop-shadow(0 26px 30px rgba(0,0,0,.55));pointer-events:none}
   .slide figcaption{position:absolute;left:50%;bottom:-62px;transform:translateX(-50%);white-space:nowrap;font-weight:800;font-size:15px;
     padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line)}
@@ -713,8 +713,6 @@ const bagOk=safe(function bagScene(){
     {name:'Semichka · Dubai Nuts', kind:'pouch', content:'seed', front:semFrontTex, back:semBackTex, pile:0x151208},
     {name:'TAZAR · kir yuvish kukuni', kind:'pouch', content:'grain', img:'tazar', colors:[0xffffff,0xffc2dc,0x9fd8ff], pile:0xe9d3e0, gs:.075},
     {name:'ASLIZAR · Shashlik uchun dust', kind:'pouch', content:'grain', img:'shashlik', colors:[0x8a3b12,0xb5541c,0x5e2a10], pile:0x2a1308, gs:.08},
-    {name:'ASLIZAR · Shurva uchun prirava', kind:'pouch', content:'grain', img:'shurva', colors:[0xd9a441,0x7b3b14,0x3f6b2a], pile:0x201a0c, gs:.085},
-    {name:'ASLIZAR · Panirovich suxarik', kind:'pouch', content:'grain', img:'suxarik', colors:[0xe8902c,0xf2b45a,0xc9741a], pile:0x3a2210, gs:.1},
     {name:'LIADER · Qora choy', kind:'pouch', content:'leaf', img:'liader', back:'liaderback', colors:[0x2b2418,0x3a3220,0x1f1a10], pile:0x17120a, gs:.07},
     {name:'Vellora · Sweet water', kind:'bottle', img:'vellora', lw:368, lh:545, labelH:1.9, labelY:-.55,
       body:0x6fb4ff, clear:true, cap:0x1a2a9a, handle:true, liquid:0x8fcaff},
@@ -794,7 +792,7 @@ const bagOk=safe(function bagScene(){
     b.onclick=()=>goTo(i); slDots.appendChild(b);
   });
   // mahsulotlar qatori (rasmdagidek yonma-yon); bosilsa shu mahsulot qadoqlanadi
-  const shelf=document.getElementById('shelf'), TH_KEYS=['moroj','semichka','tazar','shashlik','shurva','suxarik','liader','vellora','crystal'];
+  const shelf=document.getElementById('shelf'), TH_KEYS=['moroj','semichka','tazar','shashlik','liader','vellora','crystal'];
   const shelfBtns=PRODUCTS.map((P,i)=>{
     const b=document.createElement('button'); b.className='sh-item'; b.title=P.name; b.setAttribute('aria-label',P.name);
     const im=new Image(); im.alt=P.name; im.src=(window.THUMBS||{})[TH_KEYS[i]]||''; b.appendChild(im);
@@ -815,12 +813,6 @@ const bagOk=safe(function bagScene(){
     {c:'#d4af37',k:'Bizning ish · Aslizar',t:'ASLIZAR',s:" shashlik ziravori — premium ko'rinish",
      p:"Qora matt plyonka, oltin yozuvlar va ishtahani ochuvchi mahsulot suratlari ziravor qadog'iga premium sifat beradi.",
      ch:['Stend-up paket','Matt plyonka','Gold folga','Zip-lock'], f:[['1 kg','qadoq hajmi'],['7 rang','flekso bosma'],['3 kun','maketdan tayyorgacha']]},
-    {c:'#e0b84a',k:'Bizning ish · Aslizar',t:'ASLIZAR',s:" shurva uchun prirava",
-     p:"Issiq shurva surati va oltin chiziqli dizayn mahsulot nima uchun ekanini bir qarashda tushuntiradi.",
-     ch:['Stend-up paket','Matt plyonka','Gold folga','Zip-lock'], f:[['150 g','qadoq hajmi'],['7 rang','flekso bosma'],['3 kun','maketdan tayyorgacha']]},
-    {c:'#ff7a2f',k:'Bizning ish · Aslizar',t:'SUXARIK',s:" — olovdek yorqin qadoq",
-     p:"Qizil-qora kontrast, olov va qarsildoq tovuq surati — panirovka aralashmasi uchun kuchli vizual.",
-     ch:['Stend-up paket','Glyanets lak','Zip-lock','Qizil aksent'], f:[['150 g','qadoq hajmi'],['6 rang','flekso bosma'],['3 kun','maketdan tayyorgacha']]},
     {c:'#ff9a3c',k:'Bizning ish · Liader',t:'LIADER',s:" choyi — tabiat rangida",
      p:"To'q sariq matt fon, choy plantatsiyasi manzarasi va oltin belgi — premium choy qadog'i old va orqa tomoni bilan.",
      ch:['Doy-pack','Matt plyonka','Zip-lock','Oltin belgi'], f:[['100 g','qadoq hajmi'],['6 rang','flekso bosma'],['3 kun','maketdan tayyorgacha']]},
@@ -1289,10 +1281,11 @@ safe(function printerScene(){
    ========================================================= */
 safe(function carousel(){
   const car=document.getElementById('carousel'), ring=document.getElementById('ring');
-  const GAL=[["moroj","🍓 Muzqaymoq"],["semichka","🌻 Semichka"],["tazar","🧺 TAZAR"],["shashlik","🍢 Shashlik"],["shurva","🍲 Shurva"],["suxarik","🍗 Suxarik"],["liader","🍵 Liader"],["vellora","💧 Vellora"],["crystal","🚗 Crystal"],["lapsha","🍜 Mazali Lapsha"],["mayonez","🥚 Mazali Mayonez"],["sok","🧃 Meva soki"]];
+  const GAL=[["moroj","🍓 Muzqaymoq"],["semichka","🌻 Semichka"],["tazar","🧺 TAZAR"],["shashlik","🍢 Shashlik"],["liader","🍵 Liader"],["vellora","💧 Vellora"],["crystal","🚗 Crystal"],["lapsha","🍜 Mazali Lapsha"],["mayonez","🥚 Mazali Mayonez"],["sok","🧃 Meva soki"]];
   const TH_=window.THUMBS||{};
   ring.innerHTML=GAL.map((g,i)=>`<figure class="slide" style="--i:${i}"><img src="${TH_[g[0]]||('img/'+g[0]+'.png')}" alt="${g[1]}" loading="lazy" decoding="async"><figcaption>${g[1]}</figcaption></figure>`).join("");
-  const slides=[...ring.querySelectorAll(".slide")];
+  const slides=[...ring.querySelectorAll(".slide")], STEP=360/slides.length;
+  ring.style.setProperty('--step',STEP+'deg');
   let ang=0, vel=0, drag=false, px=0, last=performance.now(), visible=false, rad=520, radOk=false;
   addEventListener('resize',()=>{ radOk=false; });
   new IntersectionObserver(e=>visible=e[0].isIntersecting).observe(car);
@@ -1310,7 +1303,7 @@ safe(function carousel(){
     if(!radOk){ rad=parseFloat(getComputedStyle(slides[0]).getPropertyValue('--rad'))||520; radOk=true; }
     ring.style.transform=`translateZ(${-rad}px) rotateX(${tilt}deg) rotateY(${ang}deg)`;
     slides.forEach((s,i)=>{
-      const f=Math.cos((i*30+ang)*Math.PI/180);
+      const f=Math.cos((i*STEP+ang)*Math.PI/180);
       s.style.opacity=(.3+.7*(f+1)/2).toFixed(2);
     });
   })(last);
