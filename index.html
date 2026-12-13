@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Etiketka 3D — yorliq va stikerlar chop etish | Toshkent</title>
+<meta name="description" content="Etiketka, yorliq va stikerlarni Toshkentda chop etish.">
+<meta name="theme-color" content="#0b0d17">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="uz_UZ">
+<meta property="og:title" content="Etiketka 3D — yorliq va stikerlar chop etish | Toshkent">
+<meta property="og:description" content="Etiketka, yorliq va qadoqlarni Toshkentda chop etish. 3D namoyish va tezkor buyurtma.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff5b8a'/%3E%3Cstop offset='1' stop-color='%234fd1ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='4' y='4' width='24' height='24' rx='7' fill='url(%23g)' transform='rotate(12 16 16)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+<style>
+  :root{
+    --bg:#0b0d17; --bg2:#12152a; --card:#171a33; --line:#2a2f55;
+    --text:#eef0ff; --muted:#9aa0c7; --accent:#ff5b8a; --accent2:#4fd1ff; --accent3:#ffd34f;
+    --radius:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Manrope',system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.55}
+  a{color:inherit;text-decoration:none}
+  .container{width:min(1200px,100% - 32px);margin:0 auto}
+
+  /* NAV */
+  header{position:fixed;inset:0 0 auto 0;z-index:50;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);background:rgba(11,13,23,.65);border-bottom:1px solid rgba(255,255,255,.06)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{font-weight:800;font-size:22px;letter-spacing:.5px;display:flex;align-items:center;gap:10px}
+  .logo span.dot{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:inline-block;transform:rotate(12deg);box-shadow:0 6px 20px rgba(255,91,138,.45)}
+  nav ul{display:flex;gap:28px;list-style:none}
+  nav a{color:var(--muted);font-weight:600;transition:color .2s}
+  nav a:hover{color:var(--text)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;font-weight:700;border:0;cursor:pointer;font-family:inherit;font-size:15px;transition:transform .2s,box-shadow .2s}
+  .btn-primary{background:linear-gradient(135deg,var(--accent),#ff8a5b);color:#fff;box-shadow:0 10px 30px rgba(255,91,138,.35)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(255,91,138,.5)}
+  .btn-ghost{background:rgba(255,255,255,.06);color:var(--text);border:1px solid var(--line)}
+  .btn-ghost:hover{background:rgba(255,255,255,.12)}
+  .burger{display:none;background:none;border:0;color:var(--text);font-size:26px;cursor:pointer}
+
+  /* HERO */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:center;padding-top:68px;overflow:hidden;
+    background:radial-gradient(900px 600px at 80% 40%,rgba(79,209,255,.16),transparent 60%),
+               radial-gradient(700px 500px at 10% 80%,rgba(255,91,138,.18),transparent 60%),var(--bg)}
+  /* 3D qop: butun ekran bo'ylab qotirilgan canvas, scroll bilan pastga "uchadi" */
+  #bagCanvas{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:5;pointer-events:none}
+  .bag-home{position:absolute;right:50%;margin-right:calc(min(30vw,380px) / -2);top:45%;transform:translateY(-52%);width:min(30vw,380px);height:min(46vh,430px);pointer-events:none}
+  .hero-bucket{display:none;position:absolute;left:50%;top:50%;width:min(32vw,38vh,340px);aspect-ratio:560/1280;transform:translate(-50%,-48%);
+    opacity:calc(1 - var(--fall,0)*6);pointer-events:none}
+  .hero-bucket .pk{position:absolute;inset:0;overflow:hidden;border-radius:24px;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+  /* faqat old tomon (chap yarmi) ko'rinadi */
+  .hero-bucket img{position:absolute;top:0;left:-8.93%;width:208.2%;max-width:none;display:block}
+  #paintCanvas{position:absolute;left:0;top:-35%;width:100%;height:135%;pointer-events:none}
+  .bag-home::after{display:none;content:"";position:absolute;left:15%;right:15%;bottom:-4%;height:30px;border-radius:50%;
+    background:radial-gradient(closest-side,rgba(61,220,151,.45),transparent);filter:blur(6px);opacity:calc(1 - var(--fall,0))}
+
+  .bag-cta{position:absolute;left:50%;top:calc(100% + 26px);transform:translateX(-50%);z-index:6;pointer-events:auto;white-space:nowrap;
+    display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:999px;font-weight:800;font-size:15px;color:#fff;
+    background:linear-gradient(135deg,#13a24d,#3ddc97);box-shadow:0 12px 32px rgba(61,220,151,.4);
+    opacity:calc(1 - var(--fall,0)*4);transition:transform .2s,box-shadow .2s;animation:ctaPulse 2.4s ease-in-out infinite}
+  .bag-cta:hover{transform:translateX(-50%) translateY(-3px);box-shadow:0 16px 40px rgba(61,220,151,.6)}
+  @keyframes ctaPulse{50%{box-shadow:0 12px 44px rgba(61,220,151,.7)}}
+  .pack-badge{position:absolute;left:50%;top:-6px;transform:translate(-50%,10px) scale(.8);z-index:6;padding:8px 16px;border-radius:999px;
+    background:rgba(255,211,79,.15);border:1px solid rgba(255,211,79,.5);color:var(--accent3);font-weight:800;font-size:14px;
+    opacity:0;transition:opacity .4s,transform .4s cubic-bezier(.3,1.6,.5,1)}
+  .pack-badge.show{opacity:calc(1 - var(--fall,0)*4);transform:translate(-50%,0) scale(1)}
+  /* mahsulotlar slayderi */
+  .sem-home{position:absolute;left:5%;top:50%;transform:translateY(-52%);width:min(22vw,300px);height:min(50vh,440px);pointer-events:none}
+  .sl-name{position:absolute;left:50%;top:calc(100% + 2px);transform:translateX(-50%);white-space:nowrap;font-weight:800;font-size:13px;letter-spacing:1px;
+    text-transform:uppercase;color:var(--accent3);text-shadow:0 2px 8px rgba(0,0,0,.7);opacity:calc(1 - var(--fall,0)*4)}
+  .sl-arrow{position:absolute;top:50%;margin-top:-23px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.08);
+    color:#fff;font-size:26px;line-height:1;cursor:pointer;pointer-events:auto;z-index:7;transition:background .2s,transform .2s;opacity:calc(1 - var(--fall,0)*6)}
+  .sl-arrow:hover{background:rgba(255,255,255,.2);transform:scale(1.08)}
+  .sl-prev{left:-64px} .sl-next{right:-64px}
+  .sl-dots{position:absolute;left:50%;top:calc(100% + 92px);transform:translateX(-50%);display:flex;gap:8px;pointer-events:auto;z-index:7;opacity:calc(1 - var(--fall,0)*4)}
+  .sl-dots button{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.3);cursor:pointer;transition:.2s}
+  .sl-dots button.on{background:var(--accent3);transform:scale(1.4)}
+  /* mahsulotlar "javoni" — hammasi bir qatorda */
+  .shelf{position:absolute;left:0;right:0;bottom:14px;height:104px;z-index:8;display:flex;align-items:flex-end;gap:22px;padding:0 24px;overflow-x:auto;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .shelf::-webkit-scrollbar{display:none}
+  .shelf::before,.shelf::after{content:"";flex:1 0 0}
+  .sh-item{flex:0 0 auto;height:84px;padding:0;border:0;background:none;cursor:pointer;opacity:.65;transition:transform .25s,opacity .25s,filter .25s;
+    filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+  .sh-item img{height:100%;width:auto;display:block;pointer-events:none}
+  .sh-item:hover{opacity:.95;transform:translateY(-4px)}
+  .sh-item.on{opacity:1;height:100px;filter:drop-shadow(0 0 16px rgba(255,211,79,.55)) drop-shadow(0 8px 12px rgba(0,0,0,.5))}
+  @media (max-height:720px){ .shelf{height:84px} .sh-item{height:66px} .sh-item.on{height:80px} }
+
+  /* SEMICHKA — qop qo'nadigan bo'lim */
+  #semichka{background:radial-gradient(800px 500px at 25% 50%,rgba(255,91,138,.14),transparent 60%),var(--bg);overflow:hidden}
+  .showcase{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .bag-land{position:relative;height:760px}
+  .pedestal{position:absolute;left:50%;bottom:0;width:78%;height:70px;border-radius:50%;
+    background:radial-gradient(closest-side,rgba(255,91,138,.55),rgba(255,91,138,.12) 60%,transparent);
+    box-shadow:0 0 0 2px rgba(255,91,138,.25) inset;opacity:calc(.25 + var(--fall,0)*.75);transform:translateX(-50%) scale(calc(.6 + var(--fall,0)*.4))}
+  .pedestal::before{content:"";position:absolute;inset:-18px -30px;border-radius:50%;border:1px dashed rgba(255,211,79,.35);animation:spin 30s linear infinite}
+  .showcase-text h2{font-size:clamp(30px,4.4vw,52px);line-height:1.08;margin:12px 0 16px}
+  .showcase-text h2 .g{color:var(--sc)}
+  #scBox{--sc:#ff5b8a;transition:opacity .3s,transform .3s}
+  #scBox.out{opacity:0;transform:translateY(12px)}
+  .showcase-text p{color:var(--muted);font-size:17px;margin-bottom:22px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+  .chips span{padding:8px 14px;border-radius:999px;background:color-mix(in srgb,var(--sc) 12%,transparent);border:1px solid color-mix(in srgb,var(--sc) 40%,transparent);color:var(--text);font-weight:700;font-size:14px}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px}
+  .facts div{padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-align:center}
+  .facts b{display:block;font-size:24px;color:var(--sc)}
+  .facts small{color:var(--muted);font-size:13px}
+
+  /* PRINTER — aparatdan chiqayotgan etiketka */
+  /* butun ekran, scroll paytida qotib turadi (sticky) */
+  #printer{padding:0;height:320vh;position:relative;
+    background:radial-gradient(900px 700px at 50% 45%,rgba(79,209,255,.13),transparent 65%),var(--bg2)}
+  .printer-sticky{position:sticky;top:0;height:100vh;overflow:hidden}
+  #printerCanvas{width:100%;height:100%;display:block;position:absolute;inset:0}
+  .printer-title{position:absolute;top:92px;left:0;right:0;text-align:center;pointer-events:none;padding:0 16px}
+  .printer-title small{color:var(--accent);font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:13px}
+  .printer-title h2{font-size:clamp(26px,3.6vw,42px);margin-top:6px}
+  .printer-count{position:absolute;right:max(16px,calc((100vw - 1200px)/2));bottom:40px;width:200px;padding:16px 18px;border-radius:16px;
+    background:rgba(23,26,51,.7);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .printer-count b{display:block;font-size:40px;line-height:1;background:linear-gradient(90deg,var(--accent2),#3ddc97);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .printer-count span{color:var(--muted);font-weight:600;font-size:14px}
+  .pbar{height:8px;margin-top:10px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);overflow:hidden}
+  .pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent2),#3ddc97);border-radius:inherit}
+  .printer-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);color:var(--muted);font-size:13px;opacity:calc(1 - var(--pp,0)*1.5)}
+
+  /* 3D GALEREYA — aylanuvchi karusel */
+  #galereya{background:linear-gradient(180deg,var(--bg),var(--bg2));overflow:hidden}
+  .carousel{position:relative;height:560px;perspective:1500px;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+  .carousel:active{cursor:grabbing}
+  .ring{position:absolute;left:50%;top:46%;width:230px;height:319px;margin:-160px 0 0 -115px;transform-style:preserve-3d;will-change:transform}
+  .slide{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(calc(var(--i) * 30deg)) translateZ(var(--rad,520px))}
+  .slide img{width:100%;height:100%;object-fit:contain;filter:hue-rotate(var(--h,0deg)) drop-shadow(0 26px 30px rgba(0,0,0,.55));pointer-events:none}
+  .slide figcaption{position:absolute;left:50%;bottom:-62px;transform:translateX(-50%);white-space:nowrap;font-weight:800;font-size:15px;
+    padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line)}
+  .carousel-hint{text-align:center;color:var(--muted);font-size:14px;margin-top:6px}
+
+  /* 3D tilt rasm kartalari */
+  .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:70px}
+  .pcard .card-inner{padding:0;overflow:visible;text-align:center}
+  .pcard .pic{height:300px;position:relative;transform-style:preserve-3d;border-radius:var(--radius) var(--radius) 0 0;
+    background:radial-gradient(circle at 50% 60%,var(--glow,rgba(61,220,151,.35)),transparent 65%)}
+  .pcard .pic img{position:absolute;left:50%;top:22px;height:270px;transform:translateX(-50%) translateZ(70px);filter:hue-rotate(var(--h,0deg)) drop-shadow(0 24px 24px rgba(0,0,0,.5));transition:transform .3s}
+  .pcard:hover .pic img{transform:translateX(-50%) translateZ(110px) rotate(-4deg)}
+  .pcard .seed{position:absolute;width:26px;height:46px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;
+    background:radial-gradient(ellipse at 35% 30%,rgba(255,255,255,.35),transparent 45%),linear-gradient(90deg,#2a2a2a 0 26%,#f2efe8 26% 34%,#3b3b3b 34% 66%,#f2efe8 66% 74%,#2a2a2a 74%);border:1px solid rgba(255,255,255,.3);box-shadow:0 10px 18px rgba(0,0,0,.6)}
+  .pcard .s1{left:12%;top:30%;transform:translateZ(120px) rotate(-30deg)}
+  .pcard .s2{right:12%;top:18%;transform:translateZ(150px) rotate(25deg) scale(.8)}
+  .pcard .s3{right:18%;bottom:12%;transform:translateZ(95px) rotate(70deg) scale(.9)}
+  .pcard .body{padding:22px 24px 26px}
+  .pcard h3{transform:translateZ(40px)}
+  .pcard .price{display:inline-block;margin-top:12px;font-weight:800;color:var(--accent3);transform:translateZ(30px)}
+  .hero-content{position:relative;z-index:2;max-width:560px;pointer-events:none}
+  .hero-content > *{pointer-events:auto}
+  .badge{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(255,211,79,.12);color:var(--accent3);font-weight:700;font-size:13px;border:1px solid rgba(255,211,79,.3);margin-bottom:20px}
+  h1{font-size:clamp(36px,6vw,68px);line-height:1.05;font-weight:800;margin-bottom:20px}
+  h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent3),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--muted);font-size:18px;margin-bottom:32px}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+  .stats{display:flex;gap:36px;margin-top:48px}
+  .stats b{display:block;font-size:30px}
+  .stats span{color:var(--muted);font-size:14px}
+  .scroll-hint{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);color:var(--muted);font-size:13px;z-index:2;animation:bob 2s infinite}
+  @keyframes bob{50%{transform:translate(-50%,8px)}}
+
+  /* SECTIONS */
+  section{padding:110px 0}
+  .sec-head{text-align:center;max-width:680px;margin:0 auto 56px}
+  .sec-head small{color:var(--accent);font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:13px}
+  .sec-head h2{font-size:clamp(28px,4vw,44px);margin:10px 0 12px}
+  .sec-head p{color:var(--muted)}
+
+  /* PRODUCTS — CSS 3D tilt cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px}
+  .card{perspective:900px}
+  .card-inner{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--radius);padding:28px;height:100%;
+    transform-style:preserve-3d;transition:transform .15s ease-out,box-shadow .3s;will-change:transform}
+  .card:hover .card-inner{box-shadow:0 30px 60px rgba(0,0,0,.45)}
+  .card-ico{width:100%;height:150px;border-radius:14px;margin-bottom:22px;display:grid;place-items:center;transform:translateZ(40px);position:relative;overflow:hidden}
+  .card h3{font-size:20px;margin-bottom:8px;transform:translateZ(30px)}
+  .card p{color:var(--muted);font-size:15px;transform:translateZ(20px)}
+  .card .tag{display:inline-block;margin-top:16px;font-size:13px;font-weight:700;color:var(--accent2);transform:translateZ(25px)}
+  /* mini illustrations */
+  .ill-roll{width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,#1b1e3a 0 22%,#d9c7a6 23% 30%,#fff 31% 100%);box-shadow:inset 0 0 0 6px #f1f1f1,0 12px 30px rgba(0,0,0,.4);animation:spin 8s linear infinite}
+  .ill-roll::after{content:"";position:absolute}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .ill-sticker{width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,var(--accent3),var(--accent));display:grid;place-items:center;font-weight:800;color:#1b1e3a;font-size:18px;box-shadow:0 12px 30px rgba(0,0,0,.4);animation:float 4s ease-in-out infinite}
+  .ill-tag{width:130px;height:80px;border-radius:10px;background:#fff;color:#111;display:flex;flex-direction:column;justify-content:center;padding:0 14px;font-size:11px;box-shadow:0 12px 30px rgba(0,0,0,.4);animation:float 5s ease-in-out infinite}
+  .ill-tag i{display:block;height:16px;margin-top:6px;background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 4px,#111 4px 5px,transparent 5px 8px)}
+  .ill-foil{width:120px;height:80px;border-radius:12px;background:linear-gradient(120deg,#b8860b,#ffe9a3 30%,#c9a227 50%,#fff6cf 70%,#a67c00);background-size:200% 100%;animation:shine 3s linear infinite;display:grid;place-items:center;font-weight:800;color:#5a3d00;letter-spacing:2px}
+  @keyframes shine{to{background-position:-200% 0}}
+  @keyframes float{50%{transform:translateY(-10px) rotate(-4deg)}}
+
+  /* CONSTRUCTOR */
+  #konstruktor{background:linear-gradient(180deg,var(--bg),var(--bg2))}
+  .builder{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:stretch}
+  .stage{position:relative;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden;min-height:520px;
+    background:radial-gradient(circle at 50% 40%,#232850,#0e1022 75%);cursor:grab}
+  .stage:active{cursor:grabbing}
+  #builderCanvas{width:100%;height:100%;display:block;position:absolute;inset:0}
+  .stage-hint{position:absolute;left:16px;bottom:14px;font-size:13px;color:var(--muted);background:rgba(0,0,0,.35);padding:6px 12px;border-radius:999px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:18px}
+  .panel label{font-size:13px;font-weight:700;color:var(--muted);display:block;margin-bottom:8px;text-transform:uppercase;letter-spacing:1px}
+  .panel input[type=text],.panel input[type=number],.panel select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--text);font-family:inherit;font-size:15px;outline:none}
+  .panel input:focus,.panel select:focus{border-color:var(--accent2)}
+  .seg{display:flex;gap:8px;flex-wrap:wrap}
+  .seg button{flex:1;min-width:80px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--muted);font-family:inherit;font-weight:700;cursor:pointer;transition:.2s}
+  .seg button.active{background:linear-gradient(135deg,var(--accent),#ff8a5b);color:#fff;border-color:transparent}
+  .swatches{display:flex;gap:10px;flex-wrap:wrap}
+  .swatches button{width:34px;height:34px;border-radius:50%;border:3px solid transparent;cursor:pointer;transition:transform .2s}
+  .swatches button.active{border-color:#fff;transform:scale(1.12)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+  /* STEPS */
+
+  /* CONTACT */
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+  .contact-info{display:flex;flex-direction:column;gap:16px}
+  .ci{display:flex;gap:14px;align-items:center;padding:18px;border-radius:16px;background:var(--card);border:1px solid var(--line);transition:.2s}
+  .ci:hover{border-color:var(--accent2);transform:translateX(6px)}
+  .ci .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(79,209,255,.12);font-size:20px}
+  .ci small{color:var(--muted);display:block}
+  form.panel textarea{width:100%;min-height:110px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--text);font-family:inherit;font-size:15px;resize:vertical;outline:none}
+
+  footer{padding:36px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+  footer .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,220%);background:#1f8f5f;color:#fff;padding:14px 22px;border-radius:14px;font-weight:700;z-index:99;transition:transform .4s}
+  .toast.show{transform:translate(-50%,0)}
+
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s}
+  .reveal.in{opacity:1;transform:none}
+
+  /* klaviatura fokusi va kamroq harakat */
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
+  .toast{pointer-events:none}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+    .reveal{opacity:1;transform:none}
+  }
+
+  @media (max-width:700px){ .sem-home{display:none} }
+  @media (max-width:900px){
+    .sl-prev{left:-2vw} .sl-next{right:-2vw}
+    .sl-arrow{width:38px;height:38px;margin-top:-19px;font-size:22px}
+    nav ul{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg2);border-bottom:1px solid var(--line)}
+    nav ul.open{display:flex}
+    nav ul li a{display:block;padding:16px 24px}
+    .burger{display:block}
+    .nav .btn-primary{display:none}
+    .builder,.contact{grid-template-columns:1fr}
+    .stage{min-height:400px}
+    .bag-home{top:calc(44% + 10px);width:92vw;height:46vh;right:4vw;margin-right:0}
+    .hero-bucket{width:min(55vw,36vh)}
+    .bag-cta{font-size:14px;padding:12px 18px;top:calc(100% + 14px)}
+    .showcase{grid-template-columns:1fr;gap:10px}
+    .printer-count{width:150px;bottom:24px;padding:12px 14px}
+    .printer-count b{font-size:30px}
+    .printer-hint{left:16px;transform:none}
+    .bag-land{height:500px}
+    .pgrid{grid-template-columns:1fr;max-width:420px;margin-left:auto;margin-right:auto}
+    .carousel{height:460px}
+    .ring{width:170px;height:236px;margin:-118px 0 0 -85px}
+    .slide{--rad:380px}
+  }
+  @media (max-width:520px){
+    .stats{gap:22px}
+    .row2{grid-template-columns:1fr}
+    .facts{grid-template-columns:1fr 1fr 1fr;gap:8px}
+    .facts b{font-size:19px}
+    .slide{--rad:320px}
+    .ring{width:150px;height:208px;margin:-104px 0 0 -75px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="logo"><span class="dot"></span>Etiketka</a>
+    <nav>
+      <ul id="menu">
+        <li><a href="#printer">Printer</a></li>
+        <li><a href="#bosh">Qadoqlar</a></li>
+        <li><a href="#semichka">Muzqaymoq</a></li>
+        <li><a href="#galereya">3D galereya</a></li>
+        <li><a href="#aloqa">Aloqa</a></li>
+      </ul>
+    </nav>
+    <a href="https://t.me/label_uzni" target="_blank" rel="noopener" class="btn btn-primary">✈️ Telegram</a>
+    <a href="tel:+998912000507" class="btn btn-primary">📞 Qo'ng'iroq</a>
+    <button class="burger" id="burger" aria-label="Menyu" aria-controls="menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<!-- PRINTER: aparatdan chiqayotgan 3D etiketka (birinchi bo'lim) -->
+<section id="printer">
+  <div class="printer-sticky" id="printerStage">
+    <canvas id="printerCanvas"></canvas>
+    <div class="printer-title">
+      <small>Chop etish</small>
+      <h2>Etiketka aparatdan chiqmoqda</h2>
+    </div>
+    <div class="printer-count">
+      <b id="labelCount">0</b><span>dona etiketka</span>
+      <div class="pbar"><i id="printBar"></i></div>
+    </div>
+    <div class="printer-hint">↓ suring — etiketka chiqadi</div>
+  </div>
+</section>
+
+<!-- HERO -->
+<canvas id="bagCanvas"></canvas>
+
+<section class="hero" id="bosh">
+  <div class="bag-home" id="bagHome">
+    <div class="hero-bucket">
+      <div class="pk"><img src="img/morojna.jpg" alt="Qulupnay ta'mli shokolad qoplamali muzqaymoq"></div>
+      <canvas id="paintCanvas"></canvas>
+    </div>
+    <span class="pack-badge" id="packBadge" hidden></span>
+    <div class="sl-name" id="slName"></div>
+    <a class="bag-cta" id="bagCta" href="#aloqa">Shunday qadoq buyurtma qilish →</a>
+    <div class="sl-dots" id="slDots" style="display:none"></div>
+  </div>
+  <div class="shelf" id="shelf"></div>
+  <div class="container">
+  </div>
+  <div class="scroll-hint">↓ pastga suring</div>
+</section>
+
+<!-- MUZQAYMOQ: qop shu yerga tushadi -->
+<section id="semichka">
+  <div class="container showcase">
+    <div class="bag-land" id="bagLand"><div class="pedestal"></div></div>
+    <div class="showcase-text reveal">
+      <div id="scBox">
+        <small id="scKicker" style="color:var(--sc);font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:13px"></small>
+        <h2 id="scTitle"></h2>
+        <p id="scText"></p>
+        <div class="chips" id="scChips"></div>
+        <div class="facts" id="scFacts"></div>
+        <a href="#aloqa" class="btn btn-primary" id="scBtn">Shunday qadoq buyurtma qilish →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3D GALEREYA -->
+<section id="galereya">
+  <div class="container">
+    <div class="sec-head reveal">
+      <small>3D galereya</small>
+      <h2>Bizning qadoq va yorliq ishlarimiz</h2>
+      <p>Oziq-ovqat, kimyo va ichimliklar uchun tayyorlangan qadoqlar. Karuselni sichqoncha yoki barmoq bilan aylantiring.</p>
+    </div>
+    <div class="carousel" id="carousel">
+      <div class="ring" id="ring">
+        <figure class="slide" style="--i:0;--h:0deg"><img src="img/morojna-sm.png" alt="Qulupnay muzqaymoq"><figcaption>🍓 Qulupnay</figcaption></figure>
+        <figure class="slide" style="--i:1;--h:230deg"><img src="img/morojna-sm.png" alt="Maymunjon muzqaymoq"><figcaption>🫐 Maymunjon</figcaption></figure>
+        <figure class="slide" style="--i:2;--h:80deg"><img src="img/morojna-sm.png" alt="Pista muzqaymoq"><figcaption>🥝 Pista</figcaption></figure>
+        <figure class="slide" style="--i:3;--h:150deg"><img src="img/morojna-sm.png" alt="Yalpiz muzqaymoq"><figcaption>🌿 Yalpiz</figcaption></figure>
+        <figure class="slide" style="--i:4;--h:40deg"><img src="img/morojna-sm.png" alt="Mango muzqaymoq"><figcaption>🥭 Mango</figcaption></figure>
+        <figure class="slide" style="--i:5;--h:290deg"><img src="img/morojna-sm.png" alt="Gilos muzqaymoq"><figcaption>🍒 Gilos</figcaption></figure>
+      </div>
+    </div>
+    <p class="carousel-hint">↔ Aylantirish uchun torting</p>
+
+    <div class="pgrid">
+      <div class="card pcard reveal" style="--h:0deg;--glow:rgba(255,91,138,.4)"><div class="card-inner">
+        <div class="pic"><img src="img/morojna-sm.png" alt=""></div>
+        <div class="body"><h3>Qulupnay · 70 g</h3><p>Glyanets plyonka, oltin folga tikuv.</p><span class="price">Flow-pack</span></div>
+      </div></div>
+      <div class="card pcard reveal" style="--h:230deg;--glow:rgba(255,91,91,.4)"><div class="card-inner">
+        <div class="pic"><img src="img/morojna-sm.png" alt=""></div>
+        <div class="body"><h3>Maymunjon · 90 g</h3><p>Sovuqqa chidamli, yorqin metallizatsiya.</p><span class="price">Flow-pack</span></div>
+      </div></div>
+      <div class="card pcard reveal" style="--h:150deg;--glow:rgba(139,92,246,.45)"><div class="card-inner">
+        <div class="pic"><img src="img/morojna-sm.png" alt=""></div>
+        <div class="body"><h3>Yalpiz · 120 g</h3><p>Gold folga va bo'rtma logotip.</p><span class="price">Premium</span></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="aloqa" style="background:var(--bg2)">
+  <div class="container">
+    <div class="sec-head reveal">
+      <small>Aloqa</small>
+      <h2>Buyurtma bering</h2>
+      <p>Ma'lumot qoldiring — tez orada bog'lanamiz.</p>
+    </div>
+    <div class="contact">
+      <div class="contact-info reveal">
+        <a class="ci" href="tel:+998912000507"><div class="ic">📞</div><div><small>Telefon</small><b>+998 91 200 05 07</b></div></a>
+        <a class="ci" href="tel:+998954000507"><div class="ic">📱</div><div><small>Telefon</small><b>+998 95 400 05 07</b></div></a>
+        <div class="ci"><div class="ic">📍</div><div><small>Manzil</small><b>Toshkent shahri</b></div></div>
+        <div class="ci"><div class="ic">⏰</div><div><small>Ish vaqti</small><b>Du–Sha, 9:00–19:00</b></div></div>
+      </div>
+      <form class="panel reveal" id="orderForm">
+        <div><label for="fName">Ismingiz</label><input type="text" id="fName" name="name" autocomplete="name" required></div>
+        <div><label for="fPhone">Telefon</label><input type="tel" id="fPhone" name="phone" autocomplete="tel" inputmode="tel" pattern="[+0-9 ()\-]{9,19}" title="Telefon raqamini kiriting, masalan: +998 90 123 45 67" placeholder="+998 __ ___ __ __" required></div>
+        <div><label for="fMsg">Izoh</label><textarea id="fMsg" placeholder="Qanday etiketka kerak?"></textarea></div>
+        <button class="btn btn-primary" type="submit" style="justify-content:center">Yuborish</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <span>© 2026 Etiketka — yorliq va stikerlar chop etish, Toshkent</span>
+    <a href="https://t.me/label_uzni" target="_blank" rel="noopener">✈️ Telegram: @label_uzni</a>
+    <a href="index.html">Asosiy sahifa</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast">✓ So'rovingiz qabul qilindi!</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="img/morojna-sm.js"></script>
+<script src="img/semichka-tex.js"></script>
+<script src="img/products.js"></script>
+<script src="img/thumbs.js"></script>
+<script src="img/morojna-tex.js"></script>
+<script>
+/* =========================================================
+   UMUMIY: etiketka teksturasi (canvas orqali)
+   ========================================================= */
+function shade(hex, amt){
+  const n = parseInt(hex.slice(1),16);
+  let r=(n>>16)+amt, g=((n>>8)&255)+amt, b=(n&255)+amt;
+  r=Math.max(0,Math.min(255,r)); g=Math.max(0,Math.min(255,g)); b=Math.max(0,Math.min(255,b));
+  return '#'+((1<<24)|(r<<16)|(g<<8)|b).toString(16).slice(1);
+}
+function isLight(hex){
+  const n=parseInt(hex.slice(1),16);
+  return ((n>>16)*0.299+((n>>8)&255)*0.587+(n&255)*0.114) > 150;
+}
+
+function drawLabel(ctx, W, H, o){
+  const bg=o.bg||'#ff5b8a', fg=isLight(bg)?'#1b1e3a':'#ffffff';
+  // fon
+  const g=ctx.createLinearGradient(0,0,W,H);
+  g.addColorStop(0,shade(bg,25)); g.addColorStop(1,shade(bg,-35));
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  // dekorativ doiralar
+  ctx.globalAlpha=.15; ctx.fillStyle=fg;
+  ctx.beginPath(); ctx.arc(W*.12,H*.2,H*.45,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(W*.92,H*.95,H*.5,0,Math.PI*2); ctx.fill();
+  ctx.globalAlpha=1;
+  // ramka
+  ctx.strokeStyle = o.foil ? '#f5d77a' : fg; ctx.lineWidth=H*.025;
+  ctx.strokeRect(H*.06,H*.06,W-H*.12,H-H*.12);
+  // brend
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillStyle = o.foil ? '#f5d77a' : fg;
+  let fs=H*.3;
+  ctx.font='800 '+fs+'px Manrope, Arial';
+  while(ctx.measureText(o.brand).width > W*.6 && fs>20){ fs-=4; ctx.font='800 '+fs+'px Manrope, Arial'; }
+  ctx.fillText(o.brand||'', W/2, H*.44);
+  // qo'shimcha matn
+  ctx.font='600 '+(H*.1)+'px Manrope, Arial';
+  ctx.fillText(o.sub||'', W/2, H*.68);
+  // shtrix-kod
+  const bx=W*.8, by=H*.72, bw=W*.12, bh=H*.16;
+  ctx.fillStyle='#fff'; ctx.fillRect(bx-6,by-6,bw+12,bh+12);
+  ctx.fillStyle='#111';
+  let x=bx; let seed=7;
+  while(x<bx+bw){ seed=(seed*9301+49297)%233280; const w=1+ (seed%4); ctx.fillRect(x,by,w,bh); x+=w+1+(seed%3); }
+  // yulduzcha belgisi
+  ctx.fillStyle = o.foil ? '#f5d77a' : fg;
+  ctx.font='700 '+(H*.08)+'px Manrope, Arial';
+  ctx.fillText('★ PREMIUM ★', W/2, H*.2);
+}
+
+function makeLabelTexture(o, W=1024, H=400){
+  const c=document.createElement('canvas'); c.width=W; c.height=H;
+  drawLabel(c.getContext('2d'),W,H,o);
+  const t=new THREE.CanvasTexture(c);
+  t.anisotropy=8; t.encoding=THREE.sRGBEncoding;
+  return t;
+}
+
+/* =========================================================
+   MODELLAR
+   ========================================================= */
+function glassMat(color){
+  return new THREE.MeshPhysicalMaterial({color, metalness:0, roughness:.08, transparent:true, opacity:.55, clearcoat:1, clearcoatRoughness:.05, side:THREE.DoubleSide});
+}
+function labelMat(tex, finish){
+  const m=new THREE.MeshStandardMaterial({map:tex, side:THREE.DoubleSide});
+  applyFinish(m, finish||'matte'); return m;
+}
+function applyFinish(m, f){
+  if(f==='matte'){ m.roughness=.85; m.metalness=0; }
+  if(f==='gloss'){ m.roughness=.18; m.metalness=.05; }
+  if(f==='foil'){ m.roughness=.28; m.metalness=.55; }
+  m.needsUpdate=true;
+}
+
+function makeBottle(tex, finish, glassColor=0x9fe8c9){
+  const g=new THREE.Group();
+  const pts=[];
+  const prof=[[0,0],[.95,0],[1,.08],[1,2.2],[.95,2.55],[.7,2.9],[.42,3.15],[.36,3.3],[.36,3.75],[.4,3.78],[.4,3.85],[0,3.85]];
+  prof.forEach(p=>pts.push(new THREE.Vector2(p[0],p[1])));
+  const body=new THREE.Mesh(new THREE.LatheGeometry(pts,64), glassMat(glassColor));
+  g.add(body);
+  // ichidagi suyuqlik
+  const liq=new THREE.Mesh(new THREE.CylinderGeometry(.92,.92,2.1,48), new THREE.MeshStandardMaterial({color:0xffa94d, roughness:.3, transparent:true, opacity:.85}));
+  liq.position.y=1.12; g.add(liq);
+  // qopqoq
+  const cap=new THREE.Mesh(new THREE.CylinderGeometry(.44,.44,.42,32), new THREE.MeshStandardMaterial({color:0x1b1e3a, roughness:.4, metalness:.3}));
+  cap.position.y=3.95; g.add(cap);
+  // etiketka
+  const arc=Math.PI*2*.62;
+  const lab=new THREE.Mesh(new THREE.CylinderGeometry(1.012,1.012,1.35,96,1,true,-arc/2,arc), labelMat(tex,finish));
+  lab.position.y=1.25; lab.name='label'; g.add(lab);
+  g.position.y=-1.9;
+  return g;
+}
+
+function makeJar(tex, finish){
+  const g=new THREE.Group();
+  const pts=[[0,0],[1.25,0],[1.3,.1],[1.3,2.0],[1.18,2.15],[1.1,2.2],[0,2.2]].map(p=>new THREE.Vector2(p[0],p[1]));
+  g.add(new THREE.Mesh(new THREE.LatheGeometry(pts,64), glassMat(0xd8e6ff)));
+  const fill=new THREE.Mesh(new THREE.CylinderGeometry(1.22,1.22,1.85,48), new THREE.MeshStandardMaterial({color:0xc0392b, roughness:.45}));
+  fill.position.y=.98; g.add(fill);
+  const lid=new THREE.Mesh(new THREE.CylinderGeometry(1.24,1.24,.45,64), new THREE.MeshStandardMaterial({color:0xd4af37, roughness:.25, metalness:.85}));
+  lid.position.y=2.4; g.add(lid);
+  const arc=Math.PI*2*.55;
+  const lab=new THREE.Mesh(new THREE.CylinderGeometry(1.312,1.312,1.3,96,1,true,-arc/2,arc), labelMat(tex,finish));
+  lab.position.y=1.05; lab.name='label'; g.add(lab);
+  g.position.y=-1.2;
+  return g;
+}
+
+function makeBox(tex, finish){
+  const g=new THREE.Group();
+  const side=new THREE.MeshStandardMaterial({color:0xf4efe6, roughness:.8});
+  const box=new THREE.Mesh(new THREE.BoxGeometry(2.4,3,1.4), side);
+  g.add(box);
+  const lab=new THREE.Mesh(new THREE.PlaneGeometry(2.1,2.1*400/1024), labelMat(tex,finish));
+  lab.position.set(0,.1,.705); lab.name='label'; g.add(lab);
+  const back=lab.clone(); back.rotation.y=Math.PI; back.position.z=-.705; back.name='label'; g.add(back);
+  return g;
+}
+
+function makeRoll(tex){
+  const g=new THREE.Group();
+  const t=tex.clone(); t.needsUpdate=true; t.wrapS=THREE.RepeatWrapping; t.repeat.set(5,1);
+  const paper=new THREE.Mesh(new THREE.CylinderGeometry(1.2,1.2,1,64,1,true), new THREE.MeshStandardMaterial({map:t, roughness:.6}));
+  g.add(paper);
+  const ringGeo=new THREE.RingGeometry(.45,1.2,64);
+  const ringMat=new THREE.MeshStandardMaterial({color:0xfafafa, roughness:.9, side:THREE.DoubleSide});
+  const r1=new THREE.Mesh(ringGeo,ringMat); r1.rotation.x=-Math.PI/2; r1.position.y=.5; g.add(r1);
+  const r2=r1.clone(); r2.position.y=-.5; g.add(r2);
+  const core=new THREE.Mesh(new THREE.CylinderGeometry(.45,.45,1.02,32,1,true), new THREE.MeshStandardMaterial({color:0xc8a878, roughness:1, side:THREE.DoubleSide}));
+  g.add(core);
+  return g;
+}
+
+function makeSticker(color, text, shape){
+  const c=document.createElement('canvas'); c.width=c.height=256;
+  const x=c.getContext('2d');
+  x.fillStyle=color;
+  if(shape==='circle'){ x.beginPath(); x.arc(128,128,120,0,Math.PI*2); x.fill(); }
+  else { x.beginPath(); x.roundRect ? x.roundRect(10,40,236,176,30) : x.rect(10,40,236,176); x.fill(); }
+  x.fillStyle=isLight(color)?'#1b1e3a':'#fff';
+  x.font='800 46px Manrope, Arial'; x.textAlign='center'; x.textBaseline='middle';
+  x.fillText(text,128,128);
+  const t=new THREE.CanvasTexture(c); t.encoding=THREE.sRGBEncoding;
+  return new THREE.Mesh(new THREE.PlaneGeometry(1,1), new THREE.MeshStandardMaterial({map:t, transparent:true, side:THREE.DoubleSide, roughness:.35}));
+}
+
+function setupRenderer(canvas){
+  const r=new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+  r.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  r.outputEncoding=THREE.sRGBEncoding;
+  r.toneMapping=THREE.ACESFilmicToneMapping;
+  return r;
+}
+/* Studiya muhiti (softbox yoritgichlar) — haqiqiy aks va yaltiroqlik uchun */
+function makeEnv(renderer){
+  const pm=new THREE.PMREMGenerator(renderer), s=new THREE.Scene();
+  const gc=document.createElement('canvas'); gc.width=4; gc.height=64; const gx=gc.getContext('2d');
+  const gg=gx.createLinearGradient(0,0,0,64); gg.addColorStop(0,'#8a96c8'); gg.addColorStop(.5,'#3a4066'); gg.addColorStop(1,'#12142a');
+  gx.fillStyle=gg; gx.fillRect(0,0,4,64);
+  s.add(new THREE.Mesh(new THREE.SphereGeometry(50,32,16), new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(gc), side:THREE.BackSide})));
+  const soft=(w,h,x,y,z,i,col)=>{
+    const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h), new THREE.MeshBasicMaterial({color:new THREE.Color(col).multiplyScalar(i), side:THREE.DoubleSide}));
+    m.position.set(x,y,z); m.lookAt(0,0,0); s.add(m);
+  };
+  soft(18,12,-12,16,14,6,0xffffff);   // asosiy softbox
+  soft(4,22,24,4,8,4,0xcfe6ff);       // o'ng chiziq
+  soft(4,22,-26,2,-6,3,0xffd9e6);     // orqa rim
+  soft(34,34,0,32,0,1.6,0xffffff);    // tepa
+  soft(22,6,0,-4,26,2,0xffffff);      // old pastki to'ldirish
+  const rt=pm.fromScene(s,.03); pm.dispose(); return rt.texture;
+}
+function addLights(scene){
+  scene.add(new THREE.HemisphereLight(0xffffff,0x303060,.35));
+  const d=new THREE.DirectionalLight(0xffffff,1.3); d.position.set(4,6,5); scene.add(d);
+  const p1=new THREE.PointLight(0xff5b8a,1.4,20); p1.position.set(-4,2,3); scene.add(p1);
+  const p2=new THREE.PointLight(0x4fd1ff,1.4,20); p2.position.set(4,-1,3); scene.add(p2);
+}
+
+/* =========================================================
+   HERO SAHNASI
+   ========================================================= */
+/* WebGL ishlamasa ham forma va menyu ishlashi uchun har bir 3D sahna alohida himoyalanadi */
+function safe(fn){ try{ fn(); }catch(err){ console.warn('3D sahna yuklanmadi:', err); } }
+safe(function bagScene(){
+  const canvas=document.getElementById('bagCanvas');
+  const home=document.getElementById('bagHome');
+  const land=document.getElementById('bagLand');
+  const root=document.documentElement;
+
+  const renderer=new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  renderer.outputEncoding=THREE.sRGBEncoding;
+  const scene=new THREE.Scene();
+  scene.environment=makeEnv(renderer);
+  const FOV=35, CAMZ=12;
+  const cam=new THREE.PerspectiveCamera(FOV,1,.1,100);
+  cam.position.z=CAMZ;
+
+  scene.add(new THREE.HemisphereLight(0xffffff,0x3a3f66,.3));
+  const key=new THREE.DirectionalLight(0xffffff,.8); key.position.set(3,5,7); scene.add(key);
+  const rimG=new THREE.PointLight(0x3ddc97,1.3,30); rimG.position.set(-6,2,2); scene.add(rimG);
+  const rimY=new THREE.PointLight(0xffd34f,.9,30);  rimY.position.set(6,-3,3);  scene.add(rimY);
+
+  /* ---- Qop konturi (asl rasm koordinatalarida): [y, chap, o'ng] ---- */
+  const OX=186, OY=112, TW=758, TH=1050;           // tekstura kesimi
+  const K=[[116,192,937],[195,195,934],[215,212,913],[300,232,897],[420,246,874],[600,251,867],
+           [800,250,859],[940,246,859],[1020,233,881],[1060,224,892],[1090,208,907],[1100,195,932],[1156,192,937]];
+  const TOP=116, BOT=1156, CR1=195, CR2=1095;      // tikuv (crimp) chegaralari
+  const CX=564.5, CY=(TOP+BOT)/2, S=4/(BOT-TOP);    // qop balandligi = 4 birlik
+  const BAG_ASPECT=(937-192)/(BOT-TOP);
+  function edge(y){
+    for(let i=0;i<K.length-1;i++){
+      const a=K[i], b=K[i+1];
+      if(y<=b[0]){ const t=(y-a[0])/(b[0]-a[0]); return [a[1]+(b[1]-a[1])*t, a[2]+(b[2]-a[2])*t]; }
+    }
+    const l=K[K.length-1]; return [l[1],l[2]];
+  }
+  // "yostiq" shaklidagi shishgan yuz: side=1 old, side=-1 orqa
+  function pouchGeo(side){
+    const NU=44, NV=100, pos=[], uv=[], idx=[], openW=[];
+    for(let j=0;j<=NV;j++){
+      const y=TOP+(BOT-TOP)*j/NV, [L,R]=edge(y);
+      let body=0;
+      if(y>CR1 && y<CR2) body=Math.pow(Math.sin(Math.PI*(y-CR1)/(CR2-CR1)),.5);
+      const rib=(y<=CR1||y>=CR2) ? .014+.01*Math.sin(y*.85) : 0;
+      for(let i=0;i<=NU;i++){
+        const u=i/NU, x=L+(R-L)*u, su=Math.sin(Math.PI*u);
+        // tikuv yonidagi mayda burmalar va plyonka ajinlari
+        const dS=Math.min(Math.abs(y-CR1),Math.abs(y-CR2)), wr=(y>CR1&&y<CR2)?Math.max(0,1-dS/150):0;
+        const wrinkle=wr*(.03*Math.sin(u*Math.PI*22+y*.012)+.012*Math.sin(u*Math.PI*51-y*.03))*Math.min(1,su*4)
+                     + body*.012*Math.sin(x*.045+y*.02)*Math.sin(y*.031-x*.02)*su;
+        const z=(.52*Math.pow(su,.55)*body + rib*Math.min(1,su*6) + wrinkle)*side;
+        pos.push((x-CX)*S, -(y-CY)*S, z);
+        // og'iz ochilishi uchun og'irlik: tepada 1, pastga qarab 0
+        const ft=1-Math.min(1,Math.max(0,(y-TOP)/300));
+        openW.push(side*.62*Math.pow(ft,1.6)*Math.pow(su,.7));
+        const tu=(x-OX)/TW;
+        uv.push(side>0?tu:1-tu, 1-(y-OY)/TH);
+      }
+    }
+    for(let j=0;j<NV;j++) for(let i=0;i<NU;i++){
+      const a=j*(NU+1)+i, b=a+1, c=a+NU+1, d=c+1;
+      if(side>0) idx.push(a,c,b, b,c,d); else idx.push(a,b,c, b,d,c);
+    }
+    const g=new THREE.BufferGeometry();
+    g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+    g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+    g.setIndex(idx); g.computeVertexNormals();
+    g.userData={baseZ:pos.filter((_,k)=>k%3===2), openW};
+    return g;
+  }
+  // qop og'zini ochish/yopish (0 = yopiq, 1 = ochiq)
+  function applyOpen(geos,o){
+    geos.forEach(g=>{
+      const p=g.attributes.position.array, {baseZ,openW}=g.userData;
+      for(let i=0;i<baseZ.length;i++) p[i*3+2]=baseZ[i]+openW[i]*o;
+      g.attributes.position.needsUpdate=true; g.computeVertexNormals();
+    });
+  }
+  let curOpen=0, curOpen2=0;
+  function setOpen(o){
+    if(Math.abs(o-curOpen)<.002) return; curOpen=o; applyOpen([frontGeo,backGeo],o);
+  }
+  function setOpen2(o){
+    if(Math.abs(o-curOpen2)<.002) return; curOpen2=o; applyOpen([semFrontGeo,semBackGeo],o);
+  }
+
+  // oltin tikuvlar (qadoq tepasi va pastki qismi)
+  function goldSeams(x){
+    [[0,CR1-OY+4],[CR2-OY-4,TH]].forEach(([y0,y1])=>{
+      const sg=x.createLinearGradient(0,0,TW,0);
+      sg.addColorStop(0,'#a8741a'); sg.addColorStop(.3,'#f7d97a'); sg.addColorStop(.6,'#c9962c'); sg.addColorStop(1,'#f0cf6e');
+      x.fillStyle=sg; x.fillRect(0,y0,TW,y1-y0);
+      x.fillStyle='rgba(60,30,0,.22)'; for(let y=y0;y<y1;y+=7) x.fillRect(0,y,TW,2);
+    });
+  }
+  // Old tomon: muzqaymoq qadog'i rasmidan (canvasda yig'iladi)
+  function frontTexture(){
+    const c=document.createElement('canvas'); c.width=TW; c.height=TH;
+    const x=c.getContext('2d');
+    const t=new THREE.CanvasTexture(c); t.encoding=THREE.sRGBEncoding;
+    x.fillStyle='#4a1a14'; x.fillRect(0,0,TW,TH);
+    const img=new Image();
+    img.onload=()=>{
+      // fon: rasmning xiralashtirilgan, cho'zilgan nusxasi
+      x.save(); x.filter='blur(22px) brightness(.8)';
+      x.drawImage(img,95,95,470,1040,-30,-30,TW+60,TH+60); x.restore();
+      // markazda: rasmning o'zi (tikuvlar orasi; oq chekkalarsiz)
+      const y0=CR1-OY, y1=CR2-OY, h=y1-y0, w=h*470/1040;
+      x.drawImage(img,95,95,470,1040,(TW-w)/2,y0,w,h);
+      goldSeams(x);
+      t.needsUpdate=true;
+    };
+    img.src=window.MOROJNA_IMG||'img/morojna.jpg';
+    return t;
+  }
+  // Orqa tomon dizayni (canvasda chiziladi)
+  function backTexture(){
+    const c=document.createElement('canvas'); c.width=TW; c.height=TH;
+    const x=c.getContext('2d');
+    const g=x.createLinearGradient(0,0,TW,0);
+    g.addColorStop(0,'#4a1a14'); g.addColorStop(.5,'#6a2a1e'); g.addColorStop(1,'#4a1a14');
+    x.fillStyle=g; x.fillRect(0,0,TW,TH);
+    // ma'lumot bloki
+    x.fillStyle='rgba(255,243,225,.96)';
+    x.beginPath(); x.roundRect ? x.roundRect(110,250,TW-220,560,28) : x.rect(110,250,TW-220,560); x.fill();
+    x.fillStyle='#4a1a14'; x.textAlign='center';
+    x.font='italic 900 52px Manrope, Arial'; x.fillText('Sizning Brendingiz',TW/2,330);
+    x.fillStyle='#c2123f'; x.font='800 32px Manrope, Arial'; x.fillText("QULUPNAY TA'MI",TW/2,382);
+    x.fillStyle='#222'; x.font='600 24px Manrope, Arial';
+    ['Shokolad qoplamali muzqaymoq','Energiya: 287 kkal / 100 g','Saqlash: -18°C da','Netto: 70 g']
+      .forEach((s,i)=>x.fillText(s,TW/2,450+i*44));
+    // shtrix-kod
+    let bx=TW/2-120, seed=11; x.fillStyle='#111';
+    while(bx<TW/2+120){ seed=(seed*9301+49297)%233280; const w=2+seed%5; x.fillRect(bx,670,w,80); bx+=w+2+seed%4; }
+    x.font='600 18px Manrope, Arial'; x.fillText('4 780012 345678',TW/2,775);
+    goldSeams(x);
+    const t=new THREE.CanvasTexture(c); t.encoding=THREE.sRGBEncoding; return t;
+  }
+
+  const maxAniso=renderer.capabilities.getMaxAnisotropy();
+  const frontTex=frontTexture(); frontTex.anisotropy=maxAniso;
+  const backTex=backTexture(); backTex.anisotropy=maxAniso;
+  // plyonka mikro-ajinlari (bump)
+  const filmBump=(()=>{
+    const c=document.createElement('canvas'); c.width=c.height=512; const x=c.getContext('2d');
+    x.fillStyle='#808080'; x.fillRect(0,0,512,512);
+    for(let i=0;i<260;i++){
+      const px=Math.random()*512, py=Math.random()*512, a=Math.random()*Math.PI, l=30+Math.random()*120, v=Math.random()>.5?255:0;
+      const g=x.createLinearGradient(px,py,px+Math.cos(a+1.57)*10,py+Math.sin(a+1.57)*10);
+      g.addColorStop(0,'rgba('+v+','+v+','+v+',0)'); g.addColorStop(.5,'rgba('+v+','+v+','+v+',.16)'); g.addColorStop(1,'rgba('+v+','+v+','+v+',0)');
+      x.strokeStyle=g; x.lineWidth=10; x.beginPath(); x.moveTo(px,py); x.lineTo(px+Math.cos(a)*l,py+Math.sin(a)*l); x.stroke();
+    }
+    const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; return t;
+  })();
+  const filmMat=map=>new THREE.MeshPhysicalMaterial({map, roughness:.3, metalness:.1, clearcoat:1, clearcoatRoughness:.12,
+    envMapIntensity:.7, side:THREE.DoubleSide});
+
+  const rig=new THREE.Group(); scene.add(rig);
+  const bag=new THREE.Group(); rig.add(bag);
+  const frontGeo=pouchGeo(1), backGeo=pouchGeo(-1);
+  const frontMesh=new THREE.Mesh(frontGeo, filmMat(frontTex)), backMesh=new THREE.Mesh(backGeo, filmMat(backTex));
+  bag.add(frontMesh); bag.add(backMesh);
+
+  /* ---- Ikkinchi qop: Semichka (muzqaymoq yonida turadi) ---- */
+  function semBackTexture(){
+    const c=document.createElement('canvas'); c.width=TW; c.height=TH;
+    const x=c.getContext('2d');
+    const g=x.createLinearGradient(0,0,TW,0);
+    g.addColorStop(0,'#14a650'); g.addColorStop(.5,'#22c463'); g.addColorStop(1,'#14a650');
+    x.fillStyle=g; x.fillRect(0,0,TW,TH);
+    x.fillStyle='rgba(255,255,255,.95)';
+    x.beginPath(); x.roundRect ? x.roundRect(110,250,TW-220,560,28) : x.rect(110,250,TW-220,560); x.fill();
+    x.fillStyle='#0f7a3a'; x.textAlign='center';
+    x.font='italic 900 74px Manrope, Arial'; x.fillText('SEMICHKA',TW/2,340);
+    x.fillStyle='#c62828'; x.font='800 34px Manrope, Arial'; x.fillText('DUBAI NUTS',TW/2,392);
+    x.fillStyle='#222'; x.font='600 25px Manrope, Arial';
+    ['Qovurilgan kungaboqar urug\'i','Tarkibi: kungaboqar urug\'i, tuz','Energiya qiymati: 580 kkal / 100 g','Saqlash: quruq, salqin joyda','Netto: 250 g']
+      .forEach((s,i)=>x.fillText(s,TW/2,460+i*44));
+    [[0,CR1-OY+4],[CR2-OY-4,TH]].forEach(([y0,y1])=>{
+      const sg=x.createLinearGradient(0,0,TW,0);
+      sg.addColorStop(0,'#9aa1a8'); sg.addColorStop(.3,'#eef1f4'); sg.addColorStop(.6,'#b7bdc3'); sg.addColorStop(1,'#e3e7ea');
+      x.fillStyle=sg; x.fillRect(0,y0,TW,y1-y0);
+      x.fillStyle='rgba(0,0,0,.12)'; for(let y=y0;y<y1;y+=7) x.fillRect(0,y,TW,2);
+    });
+    const t=new THREE.CanvasTexture(c); t.encoding=THREE.sRGBEncoding; return t;
+  }
+  const semFrontTex=new THREE.TextureLoader().load(window.SEMICHKA_TEX || 'img/semichka-tex.jpg');
+  semFrontTex.encoding=THREE.sRGBEncoding; semFrontTex.anisotropy=maxAniso;
+  const semBackTex=semBackTexture(); semBackTex.anisotropy=maxAniso;
+  const rig2=new THREE.Group(); rig2.visible=false; scene.add(rig2);
+  const bag2=new THREE.Group(); rig2.add(bag2);
+  const semFrontGeo=pouchGeo(1), semBackGeo=pouchGeo(-1);
+  bag2.add(new THREE.Mesh(semFrontGeo, filmMat(semFrontTex)));
+  bag2.add(new THREE.Mesh(semBackGeo, filmMat(semBackTex)));
+  const MOUTH_Y=-(TOP-CY)*S;                       // qop tepasi (lokal y)
+
+  /* ---- 3D muzqaymoq (shokolad qoplama + yog'och cho'p) ---- */
+  function makeBar(){
+    const g=new THREE.Group();
+    const w=.86,h=1.5,r=.3, sh=new THREE.Shape(), x0=-w/2, y0=-h/2;
+    sh.moveTo(x0+r,y0); sh.lineTo(x0+w-r,y0); sh.quadraticCurveTo(x0+w,y0,x0+w,y0+r);
+    sh.lineTo(x0+w,y0+h-r); sh.quadraticCurveTo(x0+w,y0+h,x0+w-r,y0+h);
+    sh.lineTo(x0+r,y0+h); sh.quadraticCurveTo(x0,y0+h,x0,y0+h-r);
+    sh.lineTo(x0,y0+r); sh.quadraticCurveTo(x0,y0,x0+r,y0);
+    const geo=new THREE.ExtrudeGeometry(sh,{depth:.22,bevelEnabled:true,bevelSize:.07,bevelThickness:.07,bevelSegments:5,curveSegments:12});
+    geo.translate(0,0,-.11);
+    const body=new THREE.Mesh(geo,new THREE.MeshPhysicalMaterial({color:0x4a2314,roughness:.22,metalness:.02,clearcoat:.6,clearcoatRoughness:.15,envMapIntensity:.45}));
+    body.position.y=-1.55; g.add(body);                                    // pastda: muzqaymoq
+    const stick=new THREE.Mesh(new THREE.BoxGeometry(.2,1.0,.05),new THREE.MeshStandardMaterial({color:0xe8c58f,roughness:.8}));
+    stick.position.y=-.5; g.add(stick);                                     // tepada: cho'p
+    const drip=new THREE.Mesh(new THREE.SphereGeometry(.13,16,12),new THREE.MeshStandardMaterial({color:0xd81b4a,roughness:.25}));
+    drip.scale.set(1,1.9,.5); drip.position.set(.08,-1.05,.19); g.add(drip); // qulupnay sirop tomchisi
+    return g;
+  }
+  const seeds=[];                                  // qop atrofida aylanuvchi mini muzqaymoqlar
+  for(let i=0;i<8;i++){
+    const s=makeBar();
+    s.userData={a:i/8*Math.PI*2, r:2.3+Math.random()*.9, y:(Math.random()-.5)*3.6, sp:.25+Math.random()*.3, ph:Math.random()*6, sz:.22+Math.random()*.14};
+    s.scale.setScalar(s.userData.sz);
+    rig.add(s); seeds.push(s);
+  }
+
+  /* ---- QADOQLASH: og'iz ochiladi -> muzqaymoq tiqiladi -> yopiladi -> kavsharlanadi ---- */
+  const pile=new THREE.Mesh(new THREE.CircleGeometry(1,40), new THREE.MeshStandardMaterial({color:0x1d0b08,roughness:.9}));
+  pile.rotation.x=-Math.PI/2; pile.position.y=MOUTH_Y-.32; pile.visible=false; bag.add(pile);
+
+  // qadoq ichiga tiqiladigan muzqaymoq
+  const pushBar=makeBar(); pushBar.visible=false; bag.add(pushBar);
+
+  // issiq kavsharlash qisqichlari
+  const jawMat=new THREE.MeshStandardMaterial({color:0xb9c0c8, roughness:.25, metalness:.9, emissive:0xff6a00, emissiveIntensity:0});
+  const jaws=[1,-1].map(sd=>{
+    const j=new THREE.Mesh(new THREE.BoxGeometry(3.3,.22,.1),jawMat);
+    j.userData.sd=sd; j.position.y=MOUTH_Y-.14; j.visible=false; bag.add(j); return j;
+  });
+  const sealGlow=new THREE.PointLight(0xff7a1a,0,4); sealGlow.position.set(0,MOUTH_Y,.6); bag.add(sealGlow);
+
+  const sstep=(a,b,x)=>{ const t=Math.max(0,Math.min(1,(x-a)/(b-a))); return t*t*(3-2*t); };
+  const badge=document.getElementById('packBadge');
+  const CYCLE=6.5;                                 // 6.5 birlik / 1.3 tezlik = 5 soniya
+  let packT=-.6;                                   // sahifa ochilgach biroz kutadi
+  function packState(pt){
+    const open=sstep(0,.7,pt)*(1-sstep(3.7,4.2,pt));
+    const tilt=sstep(0,.6,pt)*(1-sstep(5.3,6.1,pt));
+    const jawIn=sstep(4.15,4.45,pt)*(1-sstep(5.0,5.35,pt));
+    const heat=sstep(4.4,4.6,pt)*(1-sstep(4.95,5.3,pt));
+    const orbit=(1-sstep(.1,.7,pt))+sstep(5.6,6.4,pt);
+    const hop=pt>5.35&&pt<6.05?Math.sin(Math.PI*(pt-5.35)/.7):0;
+    return {open,tilt,jawIn,heat,orbit:Math.min(1,orbit),hop,done:pt>5.3&&pt<9};
+  }
+  /* =====================  MAHSULOTLAR SLAYDERI  ===================== */
+  const IMG=window.PRODUCTS_IMG||{};
+  const PRODUCTS=[
+    {name:'Muzqaymoq · Sizning Brendingiz', kind:'pouch', content:'bar', pile:0x1d0b08},
+    {name:'Semichka · Dubai Nuts', kind:'pouch', content:'seed', front:semFrontTex, back:semBackTex, pile:0x151208},
+    {name:'TAZAR · kir yuvish kukuni', kind:'pouch', content:'grain', img:'tazar', colors:[0xffffff,0xffc2dc,0x9fd8ff], pile:0xe9d3e0, gs:.075},
+    {name:'ASLIZAR · Shashlik uchun dust', kind:'pouch', content:'grain', img:'shashlik', colors:[0x8a3b12,0xb5541c,0x5e2a10], pile:0x2a1308, gs:.08},
+    {name:'ASLIZAR · Shurva uchun prirava', kind:'pouch', content:'grain', img:'shurva', colors:[0xd9a441,0x7b3b14,0x3f6b2a], pile:0x201a0c, gs:.085},
+    {name:'ASLIZAR · Panirovich suxarik', kind:'pouch', content:'grain', img:'suxarik', colors:[0xe8902c,0xf2b45a,0xc9741a], pile:0x3a2210, gs:.1},
+    {name:'LIADER · Qora choy', kind:'pouch', content:'leaf', img:'liader', back:'liaderback', colors:[0x2b2418,0x3a3220,0x1f1a10], pile:0x17120a, gs:.07},
+    {name:'Vellora · Sweet water', kind:'bottle', img:'vellora', lw:368, lh:545, labelH:1.9, labelY:-.55,
+      body:0x6fb4ff, clear:true, cap:0x1a2a9a, handle:true, liquid:0x8fcaff},
+    {name:'CRYSTAL · Antifreeze', kind:'bottle', img:'crystal', lw:296, lh:614, labelH:2.1, labelY:-.55,
+      body:0xf1f1f5, clear:false, cap:0xd0161c, handle:false, liquid:0xe0202a}
+  ];
+  function loadImg(src,cb){ const im=new Image(); im.onload=()=>cb(im); im.src=src; }
+  function artTexture(key,sharp,dim){                       // qop yuzi uchun: butun rasm + xira fon
+    const c=document.createElement('canvas'); c.width=TW; c.height=TH;
+    const x=c.getContext('2d'); x.fillStyle='#222'; x.fillRect(0,0,TW,TH);
+    const t=new THREE.CanvasTexture(c); t.encoding=THREE.sRGBEncoding; t.anisotropy=maxAniso;
+    loadImg(IMG[key],im=>{
+      x.save(); x.filter='blur(24px) brightness('+dim+')'; x.drawImage(im,-30,-30,TW+60,TH+60); x.restore();
+      if(sharp){ const s=Math.min((TW-10)/im.width,(TH-6)/im.height), w=im.width*s, h=im.height*s; x.drawImage(im,(TW-w)/2,(TH-h)/2,w,h); }
+      t.needsUpdate=true;
+    });
+    return t;
+  }
+  function labelTexture(key,w,h){                           // idish yorlig'i uchun
+    const c=document.createElement('canvas'); c.width=w; c.height=h;
+    const t=new THREE.CanvasTexture(c); t.encoding=THREE.sRGBEncoding; t.anisotropy=maxAniso;
+    loadImg(IMG[key],im=>{ c.getContext('2d').drawImage(im,0,0,w,h); t.needsUpdate=true; });
+    return t;
+  }
+  // 3D idish (butilka): qopqoq ochiladi, suyuqlik quyiladi, qopqoq yopiladi
+  function makeBottleModel(P){
+    const g=new THREE.Group();
+    const prof=[[0,-2],[.9,-2],[.95,-1.92],[.95,.85],[.78,1.2],[.5,1.42],[.38,1.5],[.38,1.72]].map(p=>new THREE.Vector2(p[0],p[1]));
+    const bodyMat=P.clear
+      ? new THREE.MeshPhysicalMaterial({color:P.body,transparent:true,opacity:.42,roughness:.03,clearcoat:1,clearcoatRoughness:.02,envMapIntensity:1.6,side:THREE.DoubleSide,depthWrite:false})
+      : new THREE.MeshPhysicalMaterial({color:P.body,roughness:.3,clearcoat:.8,clearcoatRoughness:.12,envMapIntensity:1.2,side:THREE.DoubleSide});
+    g.add(new THREE.Mesh(new THREE.LatheGeometry(prof,64),bodyMat));
+    const liq=new THREE.Mesh(new THREE.CylinderGeometry(.9,.9,1,40),new THREE.MeshStandardMaterial({color:P.liquid,roughness:.15,transparent:true,opacity:.85}));
+    liq.visible=false; g.add(liq);
+    const lh=P.labelH, lw=lh*P.lw/P.lh, arc=lw/.97;
+    const lab=new THREE.Mesh(new THREE.CylinderGeometry(.965,.965,lh,48,1,true,-arc/2,arc),
+      new THREE.MeshStandardMaterial({map:labelTexture(P.img,P.lw,P.lh),roughness:.35,side:THREE.DoubleSide}));
+    lab.position.y=P.labelY; g.add(lab);
+    const capGeo=new THREE.CylinderGeometry(.43,.43,.3,96,1);
+    { const cp=capGeo.attributes.position;                  // qopqoq yon qirralari (knurling)
+      for(let i=0;i<cp.count;i++){ const x=cp.getX(i), z=cp.getZ(i), r=Math.hypot(x,z);
+        if(r>.3){ const k=1+.035*Math.cos(Math.atan2(z,x)*40); cp.setX(i,x*k); cp.setZ(i,z*k); } }
+      capGeo.computeVertexNormals(); }
+    const cap=new THREE.Mesh(capGeo,new THREE.MeshPhysicalMaterial({color:P.cap,roughness:.35,metalness:.1,clearcoat:.6,clearcoatRoughness:.25}));
+    cap.position.y=1.87; g.add(cap);
+    // bo'yin halqasi va tubidagi qirralar
+    const neck=new THREE.Mesh(new THREE.TorusGeometry(.4,.03,10,48),bodyMat); neck.rotation.x=Math.PI/2; neck.position.y=1.6; g.add(neck);
+    for(let k=0;k<3;k++){ const rb=new THREE.Mesh(new THREE.TorusGeometry(.93,.025,8,64),bodyMat); rb.rotation.x=Math.PI/2; rb.position.y=-1.75+k*.12; g.add(rb); }
+    if(P.handle){
+      const h=new THREE.Mesh(new THREE.TorusGeometry(.62,.075,10,32,Math.PI),new THREE.MeshStandardMaterial({color:P.cap,roughness:.35}));
+      h.scale.set(1,1.25,1); h.position.y=1.1; g.add(h);
+    }
+    const stream=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,1,16),new THREE.MeshStandardMaterial({color:P.liquid,roughness:.1,transparent:true,opacity:.85}));
+    stream.visible=false; g.add(stream);
+    g.visible=false; bag.add(g);
+    return {g,liq,cap,stream};
+  }
+  const pileMat=pile.material;
+  // qop uchun to'kiladigan zarralar (kukun / ziravor / barg)
+  const grainGeo=new THREE.SphereGeometry(1,10,8);
+  const grainMats=[0,1,2].map(()=>new THREE.MeshStandardMaterial({roughness:.7}));
+  const rainM=[];
+  for(let i=0;i<90;i++){
+    const s=new THREE.Mesh(grainGeo,grainMats[i%3]);
+    s.userData={t0:.75+i*.032, x:(Math.random()-.5)*1.3, z:(Math.random()-.5)*.2, h:Math.random()*1.4, rx:Math.random()*6, rs:4+Math.random()*6, k:.7+Math.random()*.7};
+    s.visible=false; bag.add(s); rainM.push(s);
+  }
+  PRODUCTS.forEach((P,i)=>{
+    if(P.kind==='bottle') P.model=makeBottleModel(P);
+    else if(!P.front && P.img){ P.front=artTexture(P.img,true,.8); P.back=artTexture(P.back||P.img,!!P.back,.5); }
+  });
+  PRODUCTS[0].front=frontTex; PRODUCTS[0].back=backTex;
+  let cur=0;
+  const slName=document.getElementById('slName'), slDots=document.getElementById('slDots');
+  PRODUCTS.forEach((P,i)=>{
+    const b=document.createElement('button'); b.setAttribute('aria-label',P.name);
+    b.onclick=()=>goTo(i); slDots.appendChild(b);
+  });
+  // mahsulotlar qatori (rasmdagidek yonma-yon); bosilsa shu mahsulot qadoqlanadi
+  const shelf=document.getElementById('shelf'), TH_KEYS=['moroj','semichka','tazar','shashlik','shurva','suxarik','liader','vellora','crystal'];
+  const shelfBtns=PRODUCTS.map((P,i)=>{
+    const b=document.createElement('button'); b.className='sh-item'; b.title=P.name; b.setAttribute('aria-label',P.name);
+    const im=new Image(); im.alt=P.name; im.src=(window.THUMBS||{})[TH_KEYS[i]]||''; b.appendChild(im);
+    b.onclick=()=>goTo(i);
+    shelf.appendChild(b); return b;
+  });
+  // pastdagi bo'lim: har bir qadoq uchun alohida matn
+  const INFO=[
+    {c:'#ff5b8a',k:'Bizning ish · Sizning Brendingiz',t:"MUZQAYMOQ",s:" qadog'i — muzlatgichda birinchi ko'rinadi",
+     p:"Boy shokolad rangi, oltin folga tikuv va ishtahani ochuvchi mahsulot tasviri. Qadoq dizayni, bosma va 3D vizualizatsiya — hammasini biz tayyorladik.",
+     ch:['Flow-pack','Metallizatsiya','Sovuqqa chidamli plyonka','Gold folga'], f:[['70 g','qadoq hajmi'],['8 rang','flekso bosma'],['3 kun','maketdan tayyorgacha']]},
+    {c:'#3ddc97',k:'Bizning ish · Dubai Nuts',t:'SEMICHKA',s:" qadog'i — tokchada birinchi ko'rinadi",
+     p:"Yorqin yashil fon, metall folga chizig'i va mahsulotni ko'rsatuvchi shaffof oyna. Qadoq dizayni, bosma va 3D vizualizatsiya — hammasini biz tayyorladik.",
+     ch:['Doy-pack / Flow-pack','Metallizatsiya','Shaffof oyna','Gold folga'], f:[['250 g','qadoq hajmi'],['8 rang','flekso bosma'],['3 kun','maketdan tayyorgacha']]},
+    {c:'#4fd1ff',k:'Bizning ish · Kir yuvish kukuni',t:'TAZAR',s:" — yorqin va toza qadoq",
+     p:"Shaffof yuza, oltin tikuv va suv tomchilari uslubidagi dizayn: kir yuvish kukuni tokchada darrov ko'zga tashlanadi.",
+     ch:['Doy-pack','Zip-lock','Matt + glyanets lak','Eco belgi'], f:[['400 g','qadoq hajmi'],['6 rang','flekso bosma'],['4 kun','maketdan tayyorgacha']]},
+    {c:'#d4af37',k:'Bizning ish · Aslizar',t:'ASLIZAR',s:" shashlik ziravori — premium ko'rinish",
+     p:"Qora matt plyonka, oltin yozuvlar va ishtahani ochuvchi mahsulot suratlari ziravor qadog'iga premium sifat beradi.",
+     ch:['Stend-up paket','Matt plyonka','Gold folga','Zip-lock'], f:[['1 kg','qadoq hajmi'],['7 rang','flekso bosma'],['3 kun','maketdan tayyorgacha']]},
+    {c:'#e0b84a',k:'Bizning ish · Aslizar',t:'ASLIZAR',s:" shurva uchun prirava",
+     p:"Issiq shurva surati va oltin chiziqli dizayn mahsulot nima uchun ekanini bir qarashda tushuntiradi.",
+     ch:['Stend-up paket','Matt plyonka','Gold folga','Zip-lock'], f:[['150 g','qadoq hajmi'],['7 rang','flekso bosma'],['3 kun','maketdan tayyorgacha']]},
+    {c:'#ff7a2f',k:'Bizning ish · Aslizar',t:'SUXARIK',s:" — olovdek yorqin qadoq",
+     p:"Qizil-qora kontrast, olov va qarsildoq tovuq surati — panirovka aralashmasi uchun kuchli vizual.",
+     ch:['Stend-up paket','Glyanets lak','Zip-lock','Qizil aksent'], f:[['150 g','qadoq hajmi'],['6 rang','flekso bosma'],['3 kun','maketdan tayyorgacha']]},
+    {c:'#ff9a3c',k:'Bizning ish · Liader',t:'LIADER',s:" choyi — tabiat rangida",
+     p:"To'q sariq matt fon, choy plantatsiyasi manzarasi va oltin belgi — premium choy qadog'i old va orqa tomoni bilan.",
+     ch:['Doy-pack','Matt plyonka','Zip-lock','Oltin belgi'], f:[['100 g','qadoq hajmi'],['6 rang','flekso bosma'],['3 kun','maketdan tayyorgacha']]},
+    {c:'#4f8bff',k:'Bizning ish · Vellora',t:'VELLORA',s:" suv idishi — toza yorliq",
+     p:"Tog' va qor manzarasi bilan shaffof PET idishdagi yorliq: tarkib, shtrix-kod va belgilar aniq joylashgan.",
+     ch:['PET idish','Yorliq (etiketka)','2 L / 5 L','Tutqich'], f:[['5 L','idish hajmi'],['5 rang','yorliq bosmasi'],['2 kun','maketdan tayyorgacha']]},
+    {c:'#ff3b3b',k:'Bizning ish · Crystal',t:'CRYSTAL',s:" antifriz — ishonchli yorliq",
+     p:"Qizil-qora yorliq, sovuqdan himoya belgilari va ikki tomonli ma'lumot — avtokimyo uchun aniq va kuchli ko'rinish.",
+     ch:['Plastik kanistr','Old/orqa yorliq','Qizil qopqoq','Shtrix-kod'], f:[['1 L','idish hajmi'],['5 rang','yorliq bosmasi'],['3 kun','maketdan tayyorgacha']]}
+  ];
+  const scBox=document.getElementById('scBox');
+  function fillInfo(i){
+    const d=INFO[i]; if(!scBox||!d) return;
+    scBox.style.setProperty('--sc',d.c);
+    document.getElementById('scKicker').textContent=d.k;
+    document.getElementById('scTitle').innerHTML='<span class="g">'+d.t+'</span>'+d.s;
+    document.getElementById('scText').textContent=d.p;
+    document.getElementById('scChips').innerHTML=d.ch.map(x=>'<span>'+x+'</span>').join('');
+    document.getElementById('scFacts').innerHTML=d.f.map(x=>'<div><b>'+x[0]+'</b><small>'+x[1]+'</small></div>').join('');
+  }
+  let infoTimer=0, infoFirst=true;
+  function setInfo(i){
+    if(infoFirst){ infoFirst=false; fillInfo(i); return; }
+    if(!scBox) return;
+    scBox.classList.add('out'); clearTimeout(infoTimer);
+    infoTimer=setTimeout(()=>{ fillInfo(i); scBox.classList.remove('out'); },300);
+  }
+  function applyProduct(i){
+    cur=(i+PRODUCTS.length)%PRODUCTS.length;
+    const P=PRODUCTS[cur], pouch=P.kind==='pouch';
+    frontMesh.visible=backMesh.visible=pouch;
+    PRODUCTS.forEach(Q=>{ if(Q.model) Q.model.g.visible=(Q===P); });
+    if(pouch){
+      frontMesh.material.map=P.front; backMesh.material.map=P.back;
+      frontMesh.material.needsUpdate=backMesh.material.needsUpdate=true;
+      pileMat.color.setHex(P.pile);
+      if(P.colors) grainMats.forEach((m,k)=>m.color.setHex(P.colors[k]));
+      rainM.forEach((s,k)=>{
+        if(P.content==='seed'){ s.geometry=seedGeo; s.material=seedMat; s.scale.setScalar(.3*s.userData.k); }
+        else {
+          s.geometry=grainGeo; s.material=grainMats[k%3];
+          const e=P.content==='leaf'?[1,2.6,.5]:[1,1,1];
+          s.scale.set(e[0],e[1],e[2]).multiplyScalar((P.gs||.08)*s.userData.k);
+        }
+      });
+    }
+    seeds.forEach(s=>s.visible=(cur===0));
+    slName.textContent=P.name;
+    shelfBtns.forEach((b,k)=>b.classList.toggle('on',k===cur));
+    const sb=shelfBtns[cur];
+    if(sb && shelf.scrollWidth>shelf.clientWidth) shelf.scrollTo({left:sb.offsetLeft+sb.offsetWidth/2-shelf.clientWidth/2,behavior:'smooth'});
+    [...slDots.children].forEach((b,k)=>b.classList.toggle('on',k===cur));
+    window.__prod=P.name;
+    setInfo(cur);
+  }
+  function goTo(i){ applyProduct(i); packT=-.2; }
+  applyProduct(0);
+  // qo'l bilan o'tkazish: barmoq/sichqoncha bilan surish yoki ← → tugmalari
+  const heroEl=document.getElementById('bosh');
+  let swX=null;
+  heroEl.addEventListener('pointerdown',e=>{ if(!e.target.closest('button,a')) swX=e.clientX; });
+  addEventListener('pointerup',e=>{
+    if(swX===null) return; const dx=e.clientX-swX; swX=null;
+    if(Math.abs(dx)>50) goTo(cur+(dx<0?1:-1));
+  });
+  addEventListener('keydown',e=>{
+    const hr=heroEl.getBoundingClientRect(); if(hr.top>innerHeight*.5 || hr.bottom<innerHeight*.5) return;
+    if(e.key==='ArrowRight') goTo(cur+1); else if(e.key==='ArrowLeft') goTo(cur-1);
+  });
+
+  function updatePack(pt){
+    const st=packState(pt);
+    const P=PRODUCTS[cur];
+    if(P.kind==='bottle'){
+      setOpen(0);
+      const B=P.model, k=st.open;
+      B.cap.position.set(k*.55, 1.87+k*1.1, 0);
+      B.cap.rotation.set(0, (pt>3.6&&pt<4.6)?(pt-3.6)*14:0, -k*.7);
+      const fill=sstep(.9,3.6,pt), fh=fill*2.7, top=-1.9+fh;
+      B.liq.visible=fill>.001; B.liq.scale.set(1,Math.max(.001,fh),1); B.liq.position.y=-1.9+fh/2;
+      B.stream.visible=pt>.8 && pt<3.7;
+      const L=2.9-top; B.stream.scale.set(1,Math.max(.01,L),1); B.stream.position.y=(2.9+top)/2;
+      pile.visible=false; pushBar.visible=false; rainM.forEach(s=>s.visible=false);
+      jaws.forEach(j=>j.visible=false); jawMat.emissiveIntensity=0; sealGlow.intensity=0;
+    } else {
+      setOpen(st.open);
+      pile.visible=st.open>.05; pile.scale.set(1.05*st.open+.01,.3*st.open+.01,1);
+      // muzqaymoq tepadan og'izga keladi va ichiga tiqiladi
+      const k=sstep(.9,2.8,pt), inY=MOUTH_Y-.6, outY=MOUTH_Y+2.9;
+      pushBar.visible=P.content==='bar' && pt>.3 && pt<5.9;
+      pushBar.position.set(0, outY+(inY-outY)*k + (k>0&&k<1?Math.sin(k*Math.PI*6)*.04:0), 0);
+      pushBar.rotation.set(0, Math.sin(pt*2.2)*.25*(1-k), 0);
+      // kukun / ziravor / barg yog'iladi
+      const pours=P.content!=='bar';
+      rainM.forEach(s=>{
+        if(!pours){ s.visible=false; return; }
+        const u=s.userData, dt=pt-u.t0, y=MOUTH_Y+1.6+u.h-6*dt*dt;
+        s.visible=dt>0 && y>MOUTH_Y-.2;
+        if(s.visible){ s.position.set(u.x*(.4+.6*st.open), y, u.z); s.rotation.set(u.rx+dt*u.rs, dt*3, u.rx); }
+      });
+      jaws.forEach(j=>{
+        j.visible=pt>4 && pt<5.6;
+        j.position.z=j.userData.sd*(.75-.66*st.jawIn);
+      });
+      jawMat.emissiveIntensity=st.heat*.7;
+      sealGlow.intensity=st.heat*3;
+    }
+    if(badge) badge.classList.toggle('show',st.done);
+    return st;
+  }
+
+  /* ---- Semichka qopi: og'iz ochiladi -> urug'lar yog'iladi -> yopiladi -> kavsharlanadi ---- */
+  const seedGeo=(()=>{
+    const g=new THREE.SphereGeometry(1,28,20), p=g.attributes.position;
+    for(let i=0;i<p.count;i++){
+      const x=p.getX(i), y=p.getY(i), z=p.getZ(i), t=(y+1)/2, k=1-.55*Math.pow(t,1.6);
+      p.setXYZ(i, x*.36*k, y*.62, z*.17*(1-.3*t));
+    }
+    g.computeVertexNormals(); return g;
+  })();
+  const seedTex=(()=>{
+    const c=document.createElement('canvas'); c.width=256; c.height=64;
+    const x=c.getContext('2d'); x.fillStyle='#161616'; x.fillRect(0,0,256,64);
+    [[.1,9],[.25,4],[.4,10],[.6,10],[.75,4],[.9,9]].forEach(([u,w])=>{ x.fillStyle='#e9e6df'; x.fillRect(u*256-w/2,0,w,64); });
+    x.fillStyle='rgba(120,120,120,.5)'; for(let i=0;i<256;i+=16) x.fillRect(i+6,0,1,64);
+    const t=new THREE.CanvasTexture(c); t.encoding=THREE.sRGBEncoding; return t;
+  })();
+  const seedMat=new THREE.MeshStandardMaterial({map:seedTex, roughness:.45, metalness:.05});
+  const pile2=new THREE.Mesh(new THREE.CircleGeometry(1,40), new THREE.MeshStandardMaterial({color:0x151208,roughness:.9}));
+  pile2.rotation.x=-Math.PI/2; pile2.position.y=MOUTH_Y-.32; pile2.visible=false; bag2.add(pile2);
+  const rain=[];
+  for(let i=0;i<38;i++){
+    const s=new THREE.Mesh(seedGeo,seedMat);
+    s.userData={t0:.75+i*.07, x:(Math.random()-.5)*1.3, z:(Math.random()-.5)*.2, h:Math.random()*1.4, rx:Math.random()*6, rs:4+Math.random()*6};
+    s.scale.setScalar(.3+Math.random()*.12); s.visible=false;
+    bag2.add(s); rain.push(s);
+  }
+  const jawMat2=new THREE.MeshStandardMaterial({color:0xb9c0c8, roughness:.25, metalness:.9, emissive:0xff6a00, emissiveIntensity:0});
+  const jaws2=[1,-1].map(sd=>{
+    const j=new THREE.Mesh(new THREE.BoxGeometry(3.3,.22,.1),jawMat2);
+    j.userData.sd=sd; j.position.y=MOUTH_Y-.14; j.visible=false; bag2.add(j); return j;
+  });
+  function updatePack2(pt){
+    const st=packState(pt);
+    setOpen2(st.open);
+    pile2.visible=st.open>.05; pile2.scale.set(1.05*st.open+.01,.3*st.open+.01,1);
+    rain.forEach(s=>{
+      const u=s.userData, dt=pt-u.t0;
+      const y=MOUTH_Y+1.6+u.h-6*dt*dt;
+      s.visible=dt>0 && y>MOUTH_Y-.2;
+      if(s.visible){ s.position.set(u.x*(.4+.6*st.open), y, u.z); s.rotation.set(u.rx+dt*u.rs, dt*3, u.rx); }
+    });
+    jaws2.forEach(j=>{
+      j.visible=pt>4 && pt<5.6;
+      j.position.z=j.userData.sd*(.75-.66*st.jawIn);
+    });
+    jawMat2.emissiveIntensity=st.heat*.7;
+    return st;
+  }
+  /* ---- Ekran <-> 3D dunyo ---- */
+  const visH=()=>2*CAMZ*Math.tan(FOV*Math.PI/360);
+  function place(el){
+    const r=el.getBoundingClientRect(), vh=visH(), vw=vh*cam.aspect;
+    const sx=r.left+r.width/2, sy=r.top+r.height/2;
+    const fit=.95*Math.min((r.height/innerHeight)*vh/4, (r.width/innerWidth)*vw/(4*BAG_ASPECT));
+    return {x:(sx/innerWidth-.5)*vw, y:-(sy/innerHeight-.5)*vh, s:fit, rect:r};
+  }
+  const lerp=(a,b,t)=>a+(b-a)*t;
+  const clamp=v=>Math.max(0,Math.min(1,v));
+  const easeInOut=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  function bounceOut(x){
+    const n=7.5625, d=2.75;
+    if(x<1/d) return n*x*x;
+    if(x<2/d) return n*(x-=1.5/d)*x+.75;
+    if(x<2.5/d) return n*(x-=2.25/d)*x+.9375;
+    return n*(x-=2.625/d)*x+.984375;
+  }
+
+  let mx=0,my=0;
+  addEventListener('pointermove',e=>{ mx=e.clientX/innerWidth-.5; my=e.clientY/innerHeight-.5; });
+  function resize(){
+    renderer.setSize(innerWidth,innerHeight,false);
+    cam.aspect=innerWidth/innerHeight; cam.updateProjectionMatrix();
+  }
+  addEventListener('resize',resize); resize();
+
+  let p=0, smx=0, smy=0, lastT=0, showT=0;
+  const clock=new THREE.Clock();
+  (function loop(){
+    requestAnimationFrame(loop);
+    const t=clock.getElapsedTime();
+    const A=place(home), B=place(land);
+    // scroll progressi: 0 = hero, 1 = qop "Muzqaymoq" bo'limi markaziga tushdi
+    const landCenter=B.rect.top+scrollY+B.rect.height/2;
+    const heroR=heroEl.getBoundingClientRect(), h0=heroR.top+scrollY;
+    const target=clamp((scrollY-h0)/Math.max(1,landCenter-innerHeight/2-h0));
+    p+=(target-p)*.12; if(Math.abs(target-p)<.0005) p=target;
+    root.style.setProperty('--fall',p.toFixed(3));
+
+    // hero hali ekranga kirmagan (printer ko'rinib turibdi) yoki qop qo'nish joyidan chiqib ketgan — chizmaymiz
+    const off=(p<.001 && heroR.top>innerHeight*.9) || (p>.99 && (B.rect.bottom<-80 || B.rect.top>innerHeight+80));
+    canvas.style.visibility=off?'hidden':'visible';
+    canvas.style.opacity='1';
+    if(off) return;
+
+    // qadoqlash sikli faqat hero'da (scroll boshlansa — tezda yakunlanadi)
+    const dt=Math.min(.05,t-lastT); lastT=t;
+    if(p<.03){ packT+=dt*1.3; showT=0; }
+    else if(p>.9){                                  // pastdagi bo'lim: har 7 soniyada keyingi mahsulot
+      if(packT<0) packT=0;
+      packT=Math.min(6.2,packT+dt);
+      showT+=dt;
+      if(showT>7){ showT=0; applyProduct(cur+1); packT=0; }
+    }
+    else if(packT>0 && packT<6.2) packT=Math.min(6.2,packT+dt*4);
+    if(packT>CYCLE){ applyProduct(cur+1); packT=0; }   // yuqorida har 5 soniyada keyingi mahsulot
+    const st=updatePack(Math.max(0,packT));
+
+    const ex=easeInOut(p), ey=bounceOut(p), arc=Math.sin(Math.PI*p);
+    const sc=lerp(A.s,B.s,ex)*(1+arc*.15);
+    rig.position.set(lerp(A.x,B.x,ex) + arc*(innerWidth>900?-1.2:0), lerp(A.y,B.y,ey) + Math.sin(t*1.3)*.08*sc*4 + st.hop*.35*sc, arc*1.5);
+    rig.scale.setScalar(sc);
+
+
+    smx+=(mx-smx)*.06; smy+=(my-smy)*.06;
+    const calm=1-st.tilt;
+    bag.rotation.set(
+      arc*1.1*Math.sin(p*Math.PI*1.5) + smy*.25 + st.tilt*.55,
+      (Math.sin(t*.6)*.4)*calm + easeInOut(p)*Math.PI*2 + smx*.7,
+      -arc*.45 + Math.sin(t*.8)*.04*calm + (st.heat>0?Math.sin(t*70)*.006:0)
+    );
+
+    seeds.forEach(s=>{
+      const u=s.userData, a=u.a+t*u.sp, r=u.r+arc*2.2;
+      s.position.set(Math.cos(a)*r, u.y*(1+arc*.6)+Math.sin(t*1.1+u.ph)*.25, Math.sin(a)*r*.7);
+      s.rotation.set(t*u.sp*1.7+u.ph, t*.9+u.ph, Math.sin(t+u.ph)*.8+arc*3);
+      s.scale.setScalar(u.sz*Math.max(.001,st.orbit));
+    });
+
+    renderer.render(scene,cam);
+  })();
+});
+
+/* =========================================================
+   3D BOSMA LINIYASI: rulon -> roliklar -> korpus -> etiketka chop etiladi, kesiladi va qutiga tushib uyiladi
+   ========================================================= */
+safe(function printerScene(){
+  const stage=document.getElementById('printerStage');
+  const section=document.getElementById('printer');
+  const canvas=document.getElementById('printerCanvas');
+  const countEl=document.getElementById('labelCount'), barEl=document.getElementById('printBar');
+  const renderer=setupRenderer(canvas);
+  const scene=new THREE.Scene();
+  const cam=new THREE.PerspectiveCamera(34,1,.1,120);
+  addLights(scene);
+  scene.environment=makeEnv(renderer);
+  renderer.toneMappingExposure=1.05;
+  renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  const sun=new THREE.DirectionalLight(0xffffff,.9); sun.position.set(-5,12,9); sun.castShadow=true;
+  sun.shadow.mapSize.set(2048,2048); sun.shadow.radius=5; sun.shadow.bias=-.0005;
+  Object.assign(sun.shadow.camera,{left:-11,right:11,top:9,bottom:-5,near:1,far:40}); scene.add(sun);
+
+  /* ---- Etiketka teksturasi (podlojka + stiker) ---- */
+  const LC=document.createElement('canvas'); LC.width=640; LC.height=400;
+  const bagImg=new Image();
+  function drawLabelStrip(){
+    const x=LC.getContext('2d'), W=LC.width, H=LC.height;
+    x.fillStyle='#efe9da'; x.fillRect(0,0,W,H);
+    const lx=22, ly=20, lw=W-44, lh=H-40;
+    x.save(); x.shadowColor='rgba(0,0,0,.18)'; x.shadowBlur=8;
+    x.fillStyle='#ffffff'; x.beginPath(); x.roundRect?x.roundRect(lx,ly,lw,lh,26):x.rect(lx,ly,lw,lh); x.fill(); x.restore();
+    x.save(); x.beginPath(); x.roundRect?x.roundRect(lx,ly,lw,lh,26):x.rect(lx,ly,lw,lh); x.clip();
+    const g=x.createLinearGradient(lx,0,lx+lw,0); g.addColorStop(0,'#7a1d2a'); g.addColorStop(1,'#b3243f');
+    x.fillStyle=g; x.fillRect(lx,ly,lw,lh*.36);
+    x.fillStyle='rgba(255,255,255,.85)';
+    for(let i=0;i<9;i++){ x.save(); x.translate(lx+30+i*68, ly+18+(i%2)*40); x.rotate(.7); x.beginPath(); x.ellipse(0,0,7,17,0,0,Math.PI*2); x.fill(); x.restore(); }
+    x.fillStyle='#d4af37'; x.fillRect(lx,ly+lh*.36,lw,6);
+    x.restore();
+    x.textAlign='left'; x.textBaseline='middle';
+    x.fillStyle='#fff'; x.font='italic 900 44px Manrope, Arial'; x.fillText('Sizning Brendingiz',lx+26,ly+lh*.2);
+    x.fillStyle='#c62828'; x.font='800 26px Manrope, Arial'; x.fillText("QULUPNAY TA'MI",lx+28,ly+lh*.47);
+    x.fillStyle='#333'; x.font='600 20px Manrope, Arial';
+    x.fillText("Shokolad qoplamali muzqaymoq",lx+28,ly+lh*.6);
+    x.fillText('Tarkibi: sut, qulupnay, kakao',lx+28,ly+lh*.69);
+    x.fillStyle='#c2123f'; x.beginPath(); x.roundRect?x.roundRect(lx+28,ly+lh*.76,96,40,20):x.rect(lx+28,ly+lh*.76,96,40); x.fill();
+    x.fillStyle='#fff'; x.font='800 24px Manrope, Arial'; x.fillText('70 g',lx+42,ly+lh*.76+21);
+    let bx=lx+150, seed=5; x.fillStyle='#111';
+    while(bx<lx+330){ seed=(seed*9301+49297)%233280; const w=2+seed%4; x.fillRect(bx,ly+lh*.76,w,44); bx+=w+2+seed%3; }
+    if(bagImg.complete && bagImg.naturalWidth){
+      const ih=lh*.6, iw=ih*bagImg.naturalWidth/bagImg.naturalHeight;
+      x.save(); x.shadowColor='rgba(0,0,0,.35)'; x.shadowBlur=12;
+      x.drawImage(bagImg, lx+lw-iw-24, ly+lh*.36, iw, ih); x.restore();
+    }
+  }
+  drawLabelStrip();
+  const labelTex=new THREE.CanvasTexture(LC);
+  labelTex.encoding=THREE.sRGBEncoding;
+  labelTex.anisotropy=renderer.capabilities.getMaxAnisotropy();
+  bagImg.onload=()=>{ drawLabelStrip(); labelTex.needsUpdate=true; };
+  bagImg.src=window.MOROJNA_SM || 'img/morojna-sm.png';
+
+  /* ---- Yordamchilar ---- */
+  const machine=new THREE.Group(); scene.add(machine);
+  const MT=(c,r=.5,m=.2)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+  const dark=MT(0x1d2350,.32,.35), dark2=MT(0x2c3478,.35,.35), lite=MT(0xf1f3fb,.38,.1), lite2=MT(0xdde3f5,.35,.25),
+        silver=MT(0xd5dbea,.22,.9), blackM=MT(0x0f1226,.5,.25), seam=MT(0x0a0c1c,.8,0),
+        red=MT(0xff5b8a,.35,.15), orange=MT(0xffb02e,.4,.15), yellow=MT(0xffd34f,.45,0), paperM=new THREE.MeshStandardMaterial({color:0xf6f4ee,roughness:.9,side:THREE.DoubleSide});
+  const box=(w,h,d,mat,x,y,z,par)=>{ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat); m.position.set(x,y,z); (par||machine).add(m); return m; };
+  const cyl=(r,len,mat,x,y,z,par,seg)=>{ const g=new THREE.CylinderGeometry(r,r,len,seg||32); g.rotateX(Math.PI/2); const m=new THREE.Mesh(g,mat); m.position.set(x,y,z); (par||machine).add(m); return m; };
+  function tex(w,h,fn){ const c=document.createElement('canvas'); c.width=w; c.height=h; fn(c.getContext('2d'),w,h); const t=new THREE.CanvasTexture(c); t.encoding=THREE.sRGBEncoding; t.anisotropy=8; return t; }
+
+  /* ---- 1) Rulon yechgich (chapda) ---- */
+  const RX=-4.1, RY=1.6;
+  box(1.5,.9,1.7,dark,RX,.45,0);
+  box(.3,1.9,.2,dark,RX,1.35,1.0); box(.3,1.9,.2,dark,RX,1.35,-1.0);
+  box(.12,.4,.1,red,RX-.05,.55,1.12);
+  const roll=new THREE.Group(); roll.position.set(RX,RY,0); machine.add(roll);
+  cyl(.92,1.35,MT(0xf3f1ea,.92,0),0,0,0,roll,64);
+  cyl(.34,1.4,MT(0xc8a878,1,0),0,0,0,roll,32);
+  cyl(.22,1.75,silver,0,0,0,roll,24);
+  box(1.3,.07,.03,silver,0,0,.9,roll); box(.07,1.3,.03,silver,0,0,.9,roll);
+
+  /* ---- 2) O'rta qism: stol, boshqaruv paneli, quritgich bloklar ---- */
+  box(2.9,1.1,1.9,dark,-1.95,.55,0);
+  box(2.9,.1,2.0,lite,-1.95,1.15,0);
+  const panel=new THREE.Group(); panel.position.set(-1.45,1.45,.82); panel.rotation.x=-.8; machine.add(panel);
+  box(1.0,.65,.1,dark2,0,0,0,panel);
+  const SC=document.createElement('canvas'); SC.width=320; SC.height=120;
+  const scTex=new THREE.CanvasTexture(SC); scTex.encoding=THREE.sRGBEncoding;
+  const screen=new THREE.Mesh(new THREE.PlaneGeometry(.58,.22), new THREE.MeshBasicMaterial({map:scTex})); screen.position.set(-.1,.08,.055); panel.add(screen);
+  const led=new THREE.Mesh(new THREE.CircleGeometry(.04,20), new THREE.MeshBasicMaterial({color:0x3ddc97})); led.position.set(.34,.2,.055); panel.add(led);
+  const knob=cyl(.05,.08,red,.32,-.1,.07,panel,20); knob.rotation.x=0;
+  box(.5,1.25,.9,lite2,-2.75,1.8,-.25);  box(.5,.2,.9,silver,-2.75,2.5,-.25);
+  box(.95,.62,.75,silver,-2.6,1.55,.15).material=MT(0xcfd3d8,.45,.4);
+  box(.7,.5,.7,lite2,-3.0,1.5,.0);
+  // roliklar tayanchi
+  const WP=[[RX,RY+.92],[-3.4,3.07],[-2.9,2.23],[-2.2,3.07],[-1.6,2.23],[-1.0,3.07],[-.4,2.5]];
+  [[-3.4,2.9],[-2.9,2.4],[-2.2,2.9],[-1.6,2.4],[-1.0,2.9]].forEach(([x,y])=>{ cyl(.17,1.9,blackM,x,y,0,machine,24); box(.1,.1,.1,silver,x,y,.97); });
+  [-3.45,-2.2,-1.0].forEach(x=>{ box(.16,2.0,.14,dark,x,2.2,.98); box(.16,2.0,.14,dark,x,2.2,-.98); });
+  box(2.6,.14,.14,dark2,-2.2,3.2,.98); box(2.6,.14,.14,dark2,-2.2,3.2,-.98);
+  // oq rulon-lenta (roliklar orqali korpusga kirib boradi)
+  for(let i=0;i<WP.length-1;i++){
+    const [x0,y0]=WP[i], [x1,y1]=WP[i+1], len=Math.hypot(x1-x0,y1-y0);
+    const s=new THREE.Mesh(new THREE.BoxGeometry(len,.012,1.5),paperM);
+    s.position.set((x0+x1)/2,(y0+y1)/2,0); s.rotation.z=Math.atan2(y1-y0,x1-x0); machine.add(s);
+  }
+  box(.18,.3,.18,red,-.75,1.55,.9); cyl(.07,.1,red,-.6,1.5,.95,machine,20);
+
+  /* ---- 3) Asosiy korpus ---- */
+  box(3.4,1.7,1.9,lite,1.2,.85,0);
+  [[.3,1.45],[2.1,1.45]].forEach(([x,h])=>box(.03,h,.02,seam,x,.82,.955));
+  box(3.4,.03,.02,seam,1.2,1.62,.955);
+  box(.05,.4,.05,dark,.4,.9,.98); box(.05,.4,.05,dark,2.0,.9,.98);
+  box(.5,.4,.02,MT(0x16305a,.15,.7),-.15,1.2,.96);
+  box(.2,.24,.01,yellow,.85,.55,.965); box(.14,.18,.01,yellow,2.5,.55,.965);
+  cyl(.03,.03,MT(0x2ecc71,.4,.1),2.55,1.1,.97,machine,16); cyl(.03,.03,red,2.65,1.1,.97,machine,16);
+  const upper=box(3.4,1.5,1.8,dark,1.2,2.45,-.05);
+  box(3.3,.03,.02,seam,1.2,2.45,.86);
+  box(3.4,.05,.03,new THREE.MeshBasicMaterial({color:0x4fd1ff}),1.2,1.72,.955);
+  box(3.4,.025,.03,new THREE.MeshBasicMaterial({color:0xff5b8a}),1.2,.1,.955);
+  const logoTex=tex(512,128,(x,w,h)=>{ x.fillStyle='#e8eaee'; x.font='800 74px Manrope, Arial'; x.textBaseline='middle'; x.fillText('LABEL PRO',6,h/2); });
+  const logo=new THREE.Mesh(new THREE.PlaneGeometry(.95,.24),new THREE.MeshBasicMaterial({map:logoTex,transparent:true})); logo.position.set(.35,2.95,.862); machine.add(logo);
+  box(.4,.35,.4,dark2,-.25+.0,1.4+.0,.0).visible=false;
+
+  /* ---- 4) O'ng blok ---- */
+  box(2.3,1.1,1.7,dark,4.05,.55,0);
+  box(2.3,.1,1.8,lite,4.05,1.15,0);
+  box(1.3,.7,1.2,dark2,4.3,1.6,-.1);
+  box(.12,.3,.02,orange,3.6,.55,.86);
+  cyl(.1,.16,red,4.7,1.1,.9,machine,20);
+
+  /* ---- 5) Chiqish tirqishi, lotok, pichoq, quti ---- */
+  const SX=1.2, SY=1.25, SZ=.96, TRAY_END=1.72;
+  box(1.1,.07,.04,blackM,SX,SY,SZ+.01);
+  box(1.2,.03,.8,lite2,SX,SY-.025,SZ+.38).material=MT(0xe6e8ea,.25,.7);
+  const knife=box(1.2,.05,.04,silver,SX,SY+.12,SZ+.72);
+  const BX=1.2, BZ=2.05, BW=1.5, BD=1.1, BH=.62;
+  const binM=MT(0x2f9fd0,.45,.1);
+  box(BW,.05,BD,binM,BX,.025,BZ);
+  box(BW,BH,.05,binM,BX,BH/2,BZ+BD/2); box(BW,BH,.05,binM,BX,BH/2,BZ-BD/2);
+  box(.05,BH,BD,binM,BX+BW/2,BH/2,BZ); box(.05,BH,BD,binM,BX-BW/2,BH/2,BZ);
+  box(BW+.08,.04,.04,MT(0x6a707a,.5,.1),BX,BH,BZ+BD/2); box(BW+.08,.04,.04,MT(0x6a707a,.5,.1),BX,BH,BZ-BD/2);
+
+  /* ---- Etiketkalar ---- */
+  const PW=.9, P=PW*LC.height/LC.width, MAXLEN=16;
+  const labMat=new THREE.MeshStandardMaterial({map:labelTex,roughness:.42,metalness:.02,side:THREE.DoubleSide});
+  const curGeo=new THREE.PlaneGeometry(PW,1);
+  const cur=new THREE.Mesh(curGeo,labMat); cur.rotation.x=-Math.PI/2; cur.visible=false; cur.castShadow=true; scene.add(cur);
+  const POOL=40, fallGeo=new THREE.PlaneGeometry(PW,P), falls=[];
+  for(let i=0;i<POOL;i++){ const m=new THREE.Mesh(fallGeo,labMat); m.visible=false; m.castShadow=true; m.receiveShadow=true; scene.add(m); falls.push(m); }
+  const rnd=j=>{ const s=Math.sin(j*127.1+311.7)*43758.5453; return s-Math.floor(s); };
+
+  machine.traverse(o=>{ if(o.isMesh && o!==screen && o!==led && o!==logo){ o.castShadow=true; o.receiveShadow=true; } });
+
+  // pol (beton) — real soya tushadi
+  const floorTex=tex(512,512,(x,w,h)=>{
+    x.fillStyle='#4b5384'; x.fillRect(0,0,w,h);
+    for(let i=0;i<5000;i++){ x.fillStyle='rgba('+(Math.random()>.5?'255,255,255':'0,0,0')+','+(Math.random()*.05)+')'; x.fillRect(Math.random()*w,Math.random()*h,2,2); }
+    x.strokeStyle='rgba(0,0,0,.25)'; x.lineWidth=3; x.beginPath(); x.moveTo(0,256); x.lineTo(w,256); x.moveTo(256,0); x.lineTo(256,h); x.stroke();
+    x.globalCompositeOperation='destination-in';
+    const rg=x.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2); rg.addColorStop(0,'rgba(0,0,0,1)'); rg.addColorStop(.55,'rgba(0,0,0,.85)'); rg.addColorStop(1,'rgba(0,0,0,0)');
+    x.fillStyle=rg; x.fillRect(0,0,w,h);
+  });
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(34,26), new THREE.MeshStandardMaterial({map:floorTex,transparent:true,roughness:.75,metalness:0,depthWrite:false}));
+  floor.rotation.x=-Math.PI/2; floor.position.set(.5,-.002,1.2); floor.receiveShadow=true; scene.add(floor);
+
+  function drawScreen(n,pct,blink){
+    const x=SC.getContext('2d');
+    x.fillStyle='#0b1a14'; x.fillRect(0,0,320,120);
+    x.fillStyle='#3ddc97'; x.font='800 30px Manrope, Arial'; x.textBaseline='middle';
+    x.fillText(blink?'● PRINTING':'○ PRINTING',14,32);
+    x.font='700 24px Manrope, Arial'; x.fillText('№ '+String(n).padStart(4,'0'),14,72);
+    x.strokeStyle='#3ddc97'; x.lineWidth=2; x.strokeRect(150,60,155,22);
+    x.fillRect(153,63,149*pct,16);
+    x.fillStyle='rgba(61,220,151,.6)'; x.font='600 16px Manrope, Arial'; x.fillText('300 dpi · 250 g',14,104);
+    scTex.needsUpdate=true;
+  }
+
+  // sichqoncha bilan biroz burish
+  let tx=0, ty=0;
+  stage.addEventListener('pointermove',e=>{ const r=stage.getBoundingClientRect(); tx=(e.clientX-r.left)/r.width-.5; ty=(e.clientY-r.top)/r.height-.5; });
+  stage.addEventListener('pointerleave',()=>{ tx=0; ty=0; });
+
+  let kz=1;
+  function resize(){
+    const w=stage.clientWidth, h=stage.clientHeight;
+    renderer.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix();
+    kz=Math.max(1,.95/(w/h));
+  }
+  new ResizeObserver(resize).observe(stage); resize();
+
+  const WIDE={p:new THREE.Vector3(5.2,5.0,13.6), l:new THREE.Vector3(.4,1.6,.4)};
+  const NEAR={p:new THREE.Vector3(3.6,3.6,7.8), l:new THREE.Vector3(1.2,.95,1.5)};
+  const cp=new THREE.Vector3(), cl=new THREE.Vector3();
+  const sstep=(a,b,x)=>{ const t=Math.max(0,Math.min(1,(x-a)/(b-a))); return t*t*(3-2*t); };
+
+  let sp=0, idleFeed=0, lastShown=-1, rx=0, ry=0, introT=0, autoFeed=0;
+  const INTRO=2.6;                                   // aparat kirib kelish davomiyligi (soniya)
+  const easeOutBack=x=>{ const c1=1.2, c3=c1+1; return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2); };
+  const clock=new THREE.Clock();
+  (function loop(){
+    requestAnimationFrame(loop);
+    const dt=Math.min(.05,clock.getDelta()), t=clock.elapsedTime;
+    const r=section.getBoundingClientRect();
+    if(r.bottom<0 || r.top>innerHeight) return;
+    const target=Math.max(0,Math.min(1,-r.top/Math.max(1,r.height-innerHeight)));
+    sp+=(target-sp)*.1;
+    section.style.setProperty('--pp',sp.toFixed(3));
+    // 1) aparat chapdan sirg'alib kirib keladi, 2) o'zi chop etishni boshlaydi (scrollsiz ham)
+    introT+=dt;
+    const ie=Math.min(1,introT/INTRO), ix=easeOutBack(ie), ready=introT>=INTRO;
+    machine.position.x=-15*(1-ix);
+    machine.rotation.y=(1-ix)*.5;
+    if(ready){ autoFeed=Math.min(9,autoFeed+dt*.55); if(sp>.98) idleFeed+=dt*.35; }
+    const feed=ready?sp*MAXLEN+autoFeed+idleFeed:0;
+    const n=Math.floor(feed/P), e=feed-n*P;       // n = tayyor etiketkalar, e = chiqayotgani uzunligi
+    const printing=ready && (target-sp>.002 || sp>.98 || autoFeed<9);
+
+    // chiqayotgan etiketka (tirqishdan lotok ustiga)
+    cur.visible=e>.004;
+    if(cur.visible){
+      cur.scale.set(1,e,1); cur.position.set(SX,SY+.003,SZ+e/2);
+      const uv=curGeo.attributes.uv, v=1-e/P;
+      uv.setXY(2,0,v); uv.setXY(3,1,v); uv.needsUpdate=true;      // faqat chop etilgan qismi ko'rinadi
+    }
+    knife.position.y=SY+.12-.1*sstep(P*.88,P,e)*(printing?1:0);
+
+    // kesilgan etiketkalar: lotokdan sirg'anib, qutiga tushadi va uyiladi
+    falls.forEach(m=>m.visible=false);
+    for(let j=Math.max(0,n-POOL); j<n; j++){
+      const m=falls[j%POOL], tt=(feed-(j+1)*P)/.7;
+      const jx=(rnd(j)-.5)*.2, jz=(rnd(j+9)-.5)*.14, jr=(rnd(j+17)-.5)*.5;
+      const rest=.07+Math.min(j,34)*.011+(j%7)*.0006;
+      const zEnd=BZ+jz-.05, A=.35;
+      let x=SX, y=SY+.004, z=SZ+P/2, rX=-Math.PI/2, rZ=0;
+      if(tt<A){ const u=tt/A; z=SZ+P/2+(TRAY_END-.15-(SZ+P/2))*u; }
+      else if(tt<1){
+        const u=(tt-A)/(1-A), z0=TRAY_END-.15;
+        y=SY+.004+(rest-SY-.004)*u*u; z=z0+(zEnd-z0)*(1-(1-u)*(1-u)); x=SX+jx*u;
+        rX=-Math.PI/2+Math.sin(u*Math.PI)*.9; rZ=jr*u;
+      } else { y=rest; z=zEnd; x=SX+jx; rZ=jr; }
+      m.position.set(x,y,z); m.rotation.set(rX,0,rZ); m.visible=true;
+    }
+
+    roll.rotation.z=-feed/.92*.6;
+    led.material.color.setHex(printing && Math.sin(t*14)>0 ? 0x3ddc97 : 0x1b5e45);
+    machine.position.y=printing?Math.sin(t*60)*.003:0;
+    const nn=n+(e>.05?1:0);
+    if(nn!==lastShown || Math.floor(t*4)%2===0){
+      lastShown=nn;
+      drawScreen(nn,e/P,Math.floor(t*3)%2===0);
+      countEl.textContent=n;
+      barEl.style.width=(e/P*100).toFixed(1)+'%';
+    }
+
+    // kamera: umumiy ko'rinishdan chiqish joyi va qutiga yaqinlashadi
+    const mob=kz>1.2, k=sstep(0,mob?.3:.55,sp);
+    cl.copy(WIDE.l).lerp(NEAR.l,k); cp.copy(WIDE.p).lerp(NEAR.p,k);
+    cp.sub(cl).multiplyScalar(kz).add(cl);
+    rx+=(ty*.6-rx)*.05; ry+=(tx*1.2-ry)*.05;
+    cp.x+=ry; cp.y+=rx;
+    cam.position.copy(cp); cam.lookAt(cl);
+    renderer.render(scene,cam);
+  })();
+});
+
+/* =========================================================
+   3D GALEREYA KARUSELI
+   ========================================================= */
+safe(function carousel(){
+  const car=document.getElementById('carousel'), ring=document.getElementById('ring');
+  const GAL=[["moroj","🍓 Muzqaymoq"],["semichka","🌻 Semichka"],["tazar","🧺 TAZAR"],["shashlik","🍢 Shashlik"],["shurva","🍲 Shurva"],["suxarik","🍗 Suxarik"],["liader","🍵 Liader"],["vellora","💧 Vellora"],["crystal","🚗 Crystal"],["lapsha","🍜 Mazali Lapsha"],["mayonez","🥚 Mazali Mayonez"],["sok","🧃 Meva soki"]];
+  const TH_=window.THUMBS||{};
+  ring.innerHTML=GAL.map((g,i)=>`<figure class="slide" style="--i:${i}"><img src="${TH_[g[0]]||('img/'+g[0]+'.png')}" alt="${g[1]}"><figcaption>${g[1]}</figcaption></figure>`).join("");
+  const slides=[...ring.querySelectorAll(".slide")];
+  let ang=0, vel=0, drag=false, px=0, last=performance.now(), visible=false, rad=520, radOk=false;
+  addEventListener('resize',()=>{ radOk=false; });
+  new IntersectionObserver(e=>visible=e[0].isIntersecting).observe(car);
+  car.addEventListener('pointerdown',e=>{ drag=true; px=e.clientX; vel=0; car.setPointerCapture(e.pointerId); });
+  car.addEventListener('pointermove',e=>{ if(!drag) return; const dx=(e.clientX-px)*.3; px=e.clientX; ang+=dx; vel=dx; });
+  const up=()=>drag=false;
+  car.addEventListener('pointerup',up); car.addEventListener('pointercancel',up);
+  (function loop(now){
+    requestAnimationFrame(loop);
+    const dt=Math.min(.05,(now-last)/1000); last=now;
+    if(!visible) return;
+    if(!drag){ ang+=vel+dt*16; vel*=.94; }
+    const r=car.getBoundingClientRect();
+    const tilt=((r.top+r.height/2)-innerHeight/2)/innerHeight*-16 - 6;
+    if(!radOk){ rad=parseFloat(getComputedStyle(slides[0]).getPropertyValue('--rad'))||520; radOk=true; }
+    ring.style.transform=`translateZ(${-rad}px) rotateX(${tilt}deg) rotateY(${ang}deg)`;
+    slides.forEach((s,i)=>{
+      const f=Math.cos((i*30+ang)*Math.PI/180);
+      s.style.opacity=(.3+.7*(f+1)/2).toFixed(2);
+    });
+  })(last);
+});
+
+/* =========================================================
+   UI: kartalar 3D tilt, reveal, counter, menyu, forma
+   ========================================================= */
+/* galereya kartalari — haqiqiy mahsulotlar */
+(function(){
+  const T=window.THUMBS||{}, imgs=document.querySelectorAll('.pcard .pic img'), bodies=document.querySelectorAll('.pcard .body');
+  [['moroj','Muzqaymoq · 70 g','Glyanets plyonka, oltin folga tikuv.','Flow-pack'],
+   ['tazar','TAZAR · 400 g','Doy-pack, zip-lock, matt + glyanets lak.','Doy-pack'],
+   ['liader','LIADER · 100 g','Matt plyonka va oltin belgi bilan choy qadog\'i.','Zip-lock']].forEach((c,i)=>{
+    if(!imgs[i]) return;
+    imgs[i].src=T[c[0]]||imgs[i].src; imgs[i].alt=c[1]; imgs[i].loading='lazy';
+    imgs[i].closest('.pcard').style.setProperty('--h','0deg');
+    bodies[i].innerHTML='<h3>'+c[1]+'</h3><p>'+c[2]+'</p><span class="price">'+c[3]+'</span>';
+  });
+})();
+document.querySelectorAll('.card').forEach(card=>{
+  const inner=card.querySelector('.card-inner');
+  card.addEventListener('pointermove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    inner.style.transform=`rotateY(${x*18}deg) rotateX(${-y*18}deg)`;
+  });
+  card.addEventListener('pointerleave',()=>inner.style.transform='');
+});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+function fillOrder(name){
+  document.getElementById('fMsg').value="Assalomu alaykum! Menga ham \""+name+"\" ga o'xshash qadoq (upakovka) kerak.\nMahsulot: \nHajmi (g): \nSoni (dona): ";
+}
+const bagCtaEl=document.getElementById('bagCta');
+if(bagCtaEl) bagCtaEl.addEventListener('click',()=>fillOrder(window.__prod||'muzqaymoq'));
+const scBtnEl=document.getElementById('scBtn');
+if(scBtnEl) scBtnEl.addEventListener('click',()=>fillOrder(window.__prod||'muzqaymoq'));
+
+const menu=document.getElementById('menu');
+const burger=document.getElementById('burger');
+function setMenu(open){ menu.classList.toggle('open',open); burger.setAttribute('aria-expanded',String(open)); }
+burger.onclick=()=>setMenu(!menu.classList.contains('open'));
+menu.querySelectorAll('a').forEach(a=>a.onclick=()=>setMenu(false));
+addEventListener('keydown',e=>{ if(e.key==='Escape') setMenu(false); });
+
+/* Forma: buyurtma Telegram'da tayyor matn bilan ochiladi (oldin hech qayerga yuborilmasdan "qabul qilindi" deb chiqardi) */
+document.getElementById('orderForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim();
+  const text='Ism: '+v('fName')+'\nTelefon: '+v('fPhone')+(v('fMsg')?'\n\n'+v('fMsg'):'');
+  window.open('https://t.me/label_uzni?text='+encodeURIComponent(text),'_blank','noopener');
+  const t=document.getElementById('toast');
+  t.textContent="✓ Telegram ochildi — xabarni yuboring";
+  t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),4000);
+  e.target.reset();
+});
+</script>
+<script>
+/* BO'YOQ QUYILISH ANIMATSIYASI (chelak ustiga) */
+(function paintPour(){
+  const cv=document.getElementById('paintCanvas'); if(!cv) return;
+  const ctx=cv.getContext('2d');
+  const COLORS=['#4a2314','#d81b4a','#6b3420','#ff3d74','#3a1a0e','#c2123f'];  // shokolad + qulupnay sirop
+  let W=0,H=0,imgH=0,imgTop=0,dpr=1;
+  function size(){
+    dpr=Math.min(devicePixelRatio||1,2);
+    const r=cv.getBoundingClientRect(); W=r.width; H=r.height;
+    cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    imgH=H/1.35; imgTop=H-imgH;
+  }
+  addEventListener('resize',size); size();
+  const LOOP=8, clamp=v=>Math.max(0,Math.min(1,v));
+  const ease=t=>1-Math.pow(1-t,3);
+  let drips=[], parts=[], lastCycle=-1, cycleStart=0;
+  function newCycle(){
+    drips=[]; parts=[];
+    const n=9;
+    for(let i=0;i<n;i++){
+      drips.push({x:.34+.36*(i+Math.random()*.6)/n, len:.12+Math.random()*.2, w:.014+Math.random()*.014,
+        delay:1.2+Math.random()*1.6, spd:.5+Math.random()*.5, c:COLORS[i%COLORS.length]});
+    }
+  }
+  function streamGrad(x,y0,y1,t){
+    const g=ctx.createLinearGradient(0,y0,0,y1);
+    for(let i=0;i<=6;i++) g.addColorStop(i/6,COLORS[(i+Math.floor(t*3))%COLORS.length]);
+    return g;
+  }
+  function frame(now){
+    requestAnimationFrame(frame);
+    if(cv.getBoundingClientRect().width===0) return;
+    const t=now/1000, cyc=Math.floor(t/LOOP), lt=t%LOOP;
+    if(cyc!==lastCycle){ lastCycle=cyc; newCycle(); }
+    ctx.clearRect(0,0,W,H);
+    const cx=W*.527, lidY=imgTop+imgH*.262;   // muzqaymoq tepasi (quyilish nuqtasi)
+    const inT=ease(clamp(lt/.9)), outT=1-ease(clamp((lt-4.4)/.8));
+    const fade=1-clamp((lt-7)/1);
+    ctx.globalAlpha=fade;
+
+    // quyilayotgan oqim
+    const sw=W*.075*inT*outT;
+    if(sw>.5){
+      const tipY=lidY*inT;
+      ctx.fillStyle=streamGrad(cx,0,lidY,lt);
+      ctx.beginPath();
+      ctx.moveTo(cx-sw/2,-4);
+      for(let y=0;y<=tipY;y+=6){ const wob=Math.sin(y*.05+lt*9)*sw*.07; ctx.lineTo(cx-sw/2*(1-.25*y/lidY)+wob,y); }
+      for(let y=tipY;y>=0;y-=6){ const wob=Math.sin(y*.05+lt*9+1)*sw*.07; ctx.lineTo(cx+sw/2*(1-.25*y/lidY)+wob,y); }
+      ctx.closePath(); ctx.fill();
+      // sachragan tomchilar
+      if(Math.random()<.9 && inT>.8){
+        const a=Math.random()*Math.PI-Math.PI, sp=60+Math.random()*190;
+        parts.push({x:cx+(Math.random()-.5)*sw, y:lidY, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp*.9-30,
+          r:2+Math.random()*4.5, c:COLORS[Math.floor(Math.random()*COLORS.length)], life:1});
+      }
+    }
+
+    // qopqoq ustidagi ko'lcha
+    const pud=clamp((lt-.7)/1.2)*outT0(lt);
+    if(pud>0){
+      const pw=W*.2*pud;
+      ctx.fillStyle=streamGrad(cx,lidY-8,lidY+10,lt*.5);
+      ctx.beginPath(); ctx.ellipse(cx,lidY+2,pw,imgH*.028*pud+1,0,0,Math.PI*2); ctx.fill();
+    }
+    function outT0(l){ return 1-clamp((l-5.5)/1.2); }
+
+    // oqib tushayotgan tomchi-izlar
+    drips.forEach(d=>{
+      const k=clamp((lt-d.delay)*d.spd/ (d.len*3));
+      if(k<=0) return;
+      const x=W*d.x, w=W*d.w, dx=(x-cx)/(W*.26);
+      const len=imgH*d.len*ease(k), top=lidY+imgH*(.01+.1*dx*dx);   // yumaloq yuza bo'ylab
+      ctx.fillStyle=d.c; ctx.strokeStyle=d.c; ctx.lineCap='round';
+      ctx.lineWidth=w; ctx.beginPath(); ctx.moveTo(x,top); ctx.lineTo(x,top+len); ctx.stroke();
+      ctx.beginPath(); ctx.arc(x,top+len,w*.9,0,Math.PI*2); ctx.fill();
+    });
+
+    // zarralar
+    for(let i=parts.length-1;i>=0;i--){
+      const p=parts[i], dt=1/60;
+      p.vy+=520*dt; p.x+=p.vx*dt; p.y+=p.vy*dt; p.life-=dt*.9;
+      if(p.life<=0||p.y>H){ parts.splice(i,1); continue; }
+      ctx.globalAlpha=fade*Math.max(0,p.life);
+      ctx.fillStyle=p.c; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
+    }
+    ctx.globalAlpha=1;
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
