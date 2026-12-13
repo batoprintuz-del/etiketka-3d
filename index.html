@@ -10,6 +10,17 @@
 <meta property="og:locale" content="uz_UZ">
 <meta property="og:title" content="Etiketka 3D — yorliq va stikerlar chop etish | Toshkent">
 <meta property="og:description" content="Etiketka, yorliq va qadoqlarni Toshkentda chop etish. 3D namoyish va tezkor buyurtma.">
+<meta property="og:url" content="https://batoprintuz-del.github.io/etiketka-3d/">
+<meta property="og:image" content="https://batoprintuz-del.github.io/etiketka-3d/img/morojna.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://batoprintuz-del.github.io/etiketka-3d/">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"Etiketka — yorliq va qadoqlar chop etish",
+ "url":"https://batoprintuz-del.github.io/etiketka-3d/","image":"https://batoprintuz-del.github.io/etiketka-3d/img/morojna.jpg",
+ "telephone":["+998912000507","+998954000507"],"address":{"@type":"PostalAddress","addressLocality":"Toshkent","addressCountry":"UZ"},
+ "openingHours":"Mo-Sa 09:00-19:00","sameAs":["https://t.me/label_uzni"]}
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff5b8a'/%3E%3Cstop offset='1' stop-color='%234fd1ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='4' y='4' width='24' height='24' rx='7' fill='url(%23g)' transform='rotate(12 16 16)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,10 +83,6 @@
   .sem-home{position:absolute;left:5%;top:50%;transform:translateY(-52%);width:min(22vw,300px);height:min(50vh,440px);pointer-events:none}
   .sl-name{position:absolute;left:50%;top:calc(100% + 2px);transform:translateX(-50%);white-space:nowrap;font-weight:800;font-size:13px;letter-spacing:1px;
     text-transform:uppercase;color:var(--accent3);text-shadow:0 2px 8px rgba(0,0,0,.7);opacity:calc(1 - var(--fall,0)*4)}
-  .sl-arrow{position:absolute;top:50%;margin-top:-23px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.08);
-    color:#fff;font-size:26px;line-height:1;cursor:pointer;pointer-events:auto;z-index:7;transition:background .2s,transform .2s;opacity:calc(1 - var(--fall,0)*6)}
-  .sl-arrow:hover{background:rgba(255,255,255,.2);transform:scale(1.08)}
-  .sl-prev{left:-64px} .sl-next{right:-64px}
   .sl-dots{position:absolute;left:50%;top:calc(100% + 92px);transform:translateX(-50%);display:flex;gap:8px;pointer-events:auto;z-index:7;opacity:calc(1 - var(--fall,0)*4)}
   .sl-dots button{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.3);cursor:pointer;transition:.2s}
   .sl-dots button.on{background:var(--accent3);transform:scale(1.4)}
@@ -146,16 +153,9 @@
     background:radial-gradient(circle at 50% 60%,var(--glow,rgba(61,220,151,.35)),transparent 65%)}
   .pcard .pic img{position:absolute;left:50%;top:22px;height:270px;transform:translateX(-50%) translateZ(70px);filter:hue-rotate(var(--h,0deg)) drop-shadow(0 24px 24px rgba(0,0,0,.5));transition:transform .3s}
   .pcard:hover .pic img{transform:translateX(-50%) translateZ(110px) rotate(-4deg)}
-  .pcard .seed{position:absolute;width:26px;height:46px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;
-    background:radial-gradient(ellipse at 35% 30%,rgba(255,255,255,.35),transparent 45%),linear-gradient(90deg,#2a2a2a 0 26%,#f2efe8 26% 34%,#3b3b3b 34% 66%,#f2efe8 66% 74%,#2a2a2a 74%);border:1px solid rgba(255,255,255,.3);box-shadow:0 10px 18px rgba(0,0,0,.6)}
-  .pcard .s1{left:12%;top:30%;transform:translateZ(120px) rotate(-30deg)}
-  .pcard .s2{right:12%;top:18%;transform:translateZ(150px) rotate(25deg) scale(.8)}
-  .pcard .s3{right:18%;bottom:12%;transform:translateZ(95px) rotate(70deg) scale(.9)}
   .pcard .body{padding:22px 24px 26px}
   .pcard h3{transform:translateZ(40px)}
   .pcard .price{display:inline-block;margin-top:12px;font-weight:800;color:var(--accent3);transform:translateZ(30px)}
-  .hero-content{position:relative;z-index:2;max-width:560px;pointer-events:none}
-  .hero-content > *{pointer-events:auto}
   .badge{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(255,211,79,.12);color:var(--accent3);font-weight:700;font-size:13px;border:1px solid rgba(255,211,79,.3);margin-bottom:20px}
   h1{font-size:clamp(36px,6vw,68px);line-height:1.05;font-weight:800;margin-bottom:20px}
   h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent3),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -175,7 +175,6 @@
   .sec-head p{color:var(--muted)}
 
   /* PRODUCTS — CSS 3D tilt cards */
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px}
   .card{perspective:900px}
   .card-inner{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--radius);padding:28px;height:100%;
     transform-style:preserve-3d;transition:transform .15s ease-out,box-shadow .3s;will-change:transform}
@@ -184,38 +183,14 @@
   .card h3{font-size:20px;margin-bottom:8px;transform:translateZ(30px)}
   .card p{color:var(--muted);font-size:15px;transform:translateZ(20px)}
   .card .tag{display:inline-block;margin-top:16px;font-size:13px;font-weight:700;color:var(--accent2);transform:translateZ(25px)}
-  /* mini illustrations */
-  .ill-roll{width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,#1b1e3a 0 22%,#d9c7a6 23% 30%,#fff 31% 100%);box-shadow:inset 0 0 0 6px #f1f1f1,0 12px 30px rgba(0,0,0,.4);animation:spin 8s linear infinite}
-  .ill-roll::after{content:"";position:absolute}
   @keyframes spin{to{transform:rotate(360deg)}}
-  .ill-sticker{width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,var(--accent3),var(--accent));display:grid;place-items:center;font-weight:800;color:#1b1e3a;font-size:18px;box-shadow:0 12px 30px rgba(0,0,0,.4);animation:float 4s ease-in-out infinite}
-  .ill-tag{width:130px;height:80px;border-radius:10px;background:#fff;color:#111;display:flex;flex-direction:column;justify-content:center;padding:0 14px;font-size:11px;box-shadow:0 12px 30px rgba(0,0,0,.4);animation:float 5s ease-in-out infinite}
-  .ill-tag i{display:block;height:16px;margin-top:6px;background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 4px,#111 4px 5px,transparent 5px 8px)}
-  .ill-foil{width:120px;height:80px;border-radius:12px;background:linear-gradient(120deg,#b8860b,#ffe9a3 30%,#c9a227 50%,#fff6cf 70%,#a67c00);background-size:200% 100%;animation:shine 3s linear infinite;display:grid;place-items:center;font-weight:800;color:#5a3d00;letter-spacing:2px}
   @keyframes shine{to{background-position:-200% 0}}
   @keyframes float{50%{transform:translateY(-10px) rotate(-4deg)}}
 
-  /* CONSTRUCTOR */
-  #konstruktor{background:linear-gradient(180deg,var(--bg),var(--bg2))}
-  .builder{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:stretch}
-  .stage{position:relative;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden;min-height:520px;
-    background:radial-gradient(circle at 50% 40%,#232850,#0e1022 75%);cursor:grab}
-  .stage:active{cursor:grabbing}
-  #builderCanvas{width:100%;height:100%;display:block;position:absolute;inset:0}
-  .stage-hint{position:absolute;left:16px;bottom:14px;font-size:13px;color:var(--muted);background:rgba(0,0,0,.35);padding:6px 12px;border-radius:999px}
   .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:18px}
   .panel label{font-size:13px;font-weight:700;color:var(--muted);display:block;margin-bottom:8px;text-transform:uppercase;letter-spacing:1px}
   .panel input[type=text],.panel input[type=number],.panel select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--text);font-family:inherit;font-size:15px;outline:none}
   .panel input:focus,.panel select:focus{border-color:var(--accent2)}
-  .seg{display:flex;gap:8px;flex-wrap:wrap}
-  .seg button{flex:1;min-width:80px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--muted);font-family:inherit;font-weight:700;cursor:pointer;transition:.2s}
-  .seg button.active{background:linear-gradient(135deg,var(--accent),#ff8a5b);color:#fff;border-color:transparent}
-  .swatches{display:flex;gap:10px;flex-wrap:wrap}
-  .swatches button{width:34px;height:34px;border-radius:50%;border:3px solid transparent;cursor:pointer;transition:transform .2s}
-  .swatches button.active{border-color:#fff;transform:scale(1.12)}
-  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-
-  /* STEPS */
 
   /* CONTACT */
   .contact{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
@@ -238,6 +213,10 @@
   /* klaviatura fokusi va kamroq harakat */
   a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
   .toast{pointer-events:none}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  /* WebGL ishlamasa: 3D qop o'rniga muzqaymoq rasmi ko'rsatiladi */
+  .no-webgl .hero-bucket{display:block}
+  .no-webgl #bagCanvas,.no-webgl .shelf{display:none}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
@@ -246,15 +225,13 @@
 
   @media (max-width:700px){ .sem-home{display:none} }
   @media (max-width:900px){
-    .sl-prev{left:-2vw} .sl-next{right:-2vw}
-    .sl-arrow{width:38px;height:38px;margin-top:-19px;font-size:22px}
-    nav ul{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg2);border-bottom:1px solid var(--line)}
+      nav ul{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg2);border-bottom:1px solid var(--line)}
     nav ul.open{display:flex}
     nav ul li a{display:block;padding:16px 24px}
     .burger{display:block}
-    .nav .btn-primary{display:none}
-    .builder,.contact{grid-template-columns:1fr}
-    .stage{min-height:400px}
+    .nav .btn-tg{display:none}
+    .nav .btn-call{padding:10px 14px;font-size:14px;margin-left:auto;margin-right:10px}
+    .contact{grid-template-columns:1fr}
     .bag-home{top:calc(44% + 10px);width:92vw;height:46vh;right:4vw;margin-right:0}
     .hero-bucket{width:min(55vw,36vh)}
     .bag-cta{font-size:14px;padding:12px 18px;top:calc(100% + 14px)}
@@ -270,8 +247,7 @@
   }
   @media (max-width:520px){
     .stats{gap:22px}
-    .row2{grid-template-columns:1fr}
-    .facts{grid-template-columns:1fr 1fr 1fr;gap:8px}
+      .facts{grid-template-columns:1fr 1fr 1fr;gap:8px}
     .facts b{font-size:19px}
     .slide{--rad:320px}
     .ring{width:150px;height:208px;margin:-104px 0 0 -75px}
@@ -292,13 +268,15 @@
         <li><a href="#aloqa">Aloqa</a></li>
       </ul>
     </nav>
-    <a href="https://t.me/label_uzni" target="_blank" rel="noopener" class="btn btn-primary">✈️ Telegram</a>
-    <a href="tel:+998912000507" class="btn btn-primary">📞 Qo'ng'iroq</a>
+    <a href="https://t.me/label_uzni" target="_blank" rel="noopener" class="btn btn-primary btn-tg">✈️ Telegram</a>
+    <a href="tel:+998912000507" class="btn btn-primary btn-call">📞 Qo'ng'iroq</a>
     <button class="burger" id="burger" aria-label="Menyu" aria-controls="menu" aria-expanded="false">☰</button>
   </div>
 </header>
 
 <!-- PRINTER: aparatdan chiqayotgan 3D etiketka (birinchi bo'lim) -->
+<main>
+<h1 class="sr-only">Etiketka, yorliq va qadoqlarni Toshkentda chop etish</h1>
 <section id="printer">
   <div class="printer-sticky" id="printerStage">
     <canvas id="printerCanvas"></canvas>
@@ -412,6 +390,7 @@
     </div>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="container">
@@ -431,154 +410,8 @@
 <script src="img/morojna-tex.js"></script>
 <script>
 /* =========================================================
-   UMUMIY: etiketka teksturasi (canvas orqali)
+   UMUMIY: renderer, studiya yorug'ligi
    ========================================================= */
-function shade(hex, amt){
-  const n = parseInt(hex.slice(1),16);
-  let r=(n>>16)+amt, g=((n>>8)&255)+amt, b=(n&255)+amt;
-  r=Math.max(0,Math.min(255,r)); g=Math.max(0,Math.min(255,g)); b=Math.max(0,Math.min(255,b));
-  return '#'+((1<<24)|(r<<16)|(g<<8)|b).toString(16).slice(1);
-}
-function isLight(hex){
-  const n=parseInt(hex.slice(1),16);
-  return ((n>>16)*0.299+((n>>8)&255)*0.587+(n&255)*0.114) > 150;
-}
-
-function drawLabel(ctx, W, H, o){
-  const bg=o.bg||'#ff5b8a', fg=isLight(bg)?'#1b1e3a':'#ffffff';
-  // fon
-  const g=ctx.createLinearGradient(0,0,W,H);
-  g.addColorStop(0,shade(bg,25)); g.addColorStop(1,shade(bg,-35));
-  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
-  // dekorativ doiralar
-  ctx.globalAlpha=.15; ctx.fillStyle=fg;
-  ctx.beginPath(); ctx.arc(W*.12,H*.2,H*.45,0,Math.PI*2); ctx.fill();
-  ctx.beginPath(); ctx.arc(W*.92,H*.95,H*.5,0,Math.PI*2); ctx.fill();
-  ctx.globalAlpha=1;
-  // ramka
-  ctx.strokeStyle = o.foil ? '#f5d77a' : fg; ctx.lineWidth=H*.025;
-  ctx.strokeRect(H*.06,H*.06,W-H*.12,H-H*.12);
-  // brend
-  ctx.textAlign='center'; ctx.textBaseline='middle';
-  ctx.fillStyle = o.foil ? '#f5d77a' : fg;
-  let fs=H*.3;
-  ctx.font='800 '+fs+'px Manrope, Arial';
-  while(ctx.measureText(o.brand).width > W*.6 && fs>20){ fs-=4; ctx.font='800 '+fs+'px Manrope, Arial'; }
-  ctx.fillText(o.brand||'', W/2, H*.44);
-  // qo'shimcha matn
-  ctx.font='600 '+(H*.1)+'px Manrope, Arial';
-  ctx.fillText(o.sub||'', W/2, H*.68);
-  // shtrix-kod
-  const bx=W*.8, by=H*.72, bw=W*.12, bh=H*.16;
-  ctx.fillStyle='#fff'; ctx.fillRect(bx-6,by-6,bw+12,bh+12);
-  ctx.fillStyle='#111';
-  let x=bx; let seed=7;
-  while(x<bx+bw){ seed=(seed*9301+49297)%233280; const w=1+ (seed%4); ctx.fillRect(x,by,w,bh); x+=w+1+(seed%3); }
-  // yulduzcha belgisi
-  ctx.fillStyle = o.foil ? '#f5d77a' : fg;
-  ctx.font='700 '+(H*.08)+'px Manrope, Arial';
-  ctx.fillText('★ PREMIUM ★', W/2, H*.2);
-}
-
-function makeLabelTexture(o, W=1024, H=400){
-  const c=document.createElement('canvas'); c.width=W; c.height=H;
-  drawLabel(c.getContext('2d'),W,H,o);
-  const t=new THREE.CanvasTexture(c);
-  t.anisotropy=8; t.encoding=THREE.sRGBEncoding;
-  return t;
-}
-
-/* =========================================================
-   MODELLAR
-   ========================================================= */
-function glassMat(color){
-  return new THREE.MeshPhysicalMaterial({color, metalness:0, roughness:.08, transparent:true, opacity:.55, clearcoat:1, clearcoatRoughness:.05, side:THREE.DoubleSide});
-}
-function labelMat(tex, finish){
-  const m=new THREE.MeshStandardMaterial({map:tex, side:THREE.DoubleSide});
-  applyFinish(m, finish||'matte'); return m;
-}
-function applyFinish(m, f){
-  if(f==='matte'){ m.roughness=.85; m.metalness=0; }
-  if(f==='gloss'){ m.roughness=.18; m.metalness=.05; }
-  if(f==='foil'){ m.roughness=.28; m.metalness=.55; }
-  m.needsUpdate=true;
-}
-
-function makeBottle(tex, finish, glassColor=0x9fe8c9){
-  const g=new THREE.Group();
-  const pts=[];
-  const prof=[[0,0],[.95,0],[1,.08],[1,2.2],[.95,2.55],[.7,2.9],[.42,3.15],[.36,3.3],[.36,3.75],[.4,3.78],[.4,3.85],[0,3.85]];
-  prof.forEach(p=>pts.push(new THREE.Vector2(p[0],p[1])));
-  const body=new THREE.Mesh(new THREE.LatheGeometry(pts,64), glassMat(glassColor));
-  g.add(body);
-  // ichidagi suyuqlik
-  const liq=new THREE.Mesh(new THREE.CylinderGeometry(.92,.92,2.1,48), new THREE.MeshStandardMaterial({color:0xffa94d, roughness:.3, transparent:true, opacity:.85}));
-  liq.position.y=1.12; g.add(liq);
-  // qopqoq
-  const cap=new THREE.Mesh(new THREE.CylinderGeometry(.44,.44,.42,32), new THREE.MeshStandardMaterial({color:0x1b1e3a, roughness:.4, metalness:.3}));
-  cap.position.y=3.95; g.add(cap);
-  // etiketka
-  const arc=Math.PI*2*.62;
-  const lab=new THREE.Mesh(new THREE.CylinderGeometry(1.012,1.012,1.35,96,1,true,-arc/2,arc), labelMat(tex,finish));
-  lab.position.y=1.25; lab.name='label'; g.add(lab);
-  g.position.y=-1.9;
-  return g;
-}
-
-function makeJar(tex, finish){
-  const g=new THREE.Group();
-  const pts=[[0,0],[1.25,0],[1.3,.1],[1.3,2.0],[1.18,2.15],[1.1,2.2],[0,2.2]].map(p=>new THREE.Vector2(p[0],p[1]));
-  g.add(new THREE.Mesh(new THREE.LatheGeometry(pts,64), glassMat(0xd8e6ff)));
-  const fill=new THREE.Mesh(new THREE.CylinderGeometry(1.22,1.22,1.85,48), new THREE.MeshStandardMaterial({color:0xc0392b, roughness:.45}));
-  fill.position.y=.98; g.add(fill);
-  const lid=new THREE.Mesh(new THREE.CylinderGeometry(1.24,1.24,.45,64), new THREE.MeshStandardMaterial({color:0xd4af37, roughness:.25, metalness:.85}));
-  lid.position.y=2.4; g.add(lid);
-  const arc=Math.PI*2*.55;
-  const lab=new THREE.Mesh(new THREE.CylinderGeometry(1.312,1.312,1.3,96,1,true,-arc/2,arc), labelMat(tex,finish));
-  lab.position.y=1.05; lab.name='label'; g.add(lab);
-  g.position.y=-1.2;
-  return g;
-}
-
-function makeBox(tex, finish){
-  const g=new THREE.Group();
-  const side=new THREE.MeshStandardMaterial({color:0xf4efe6, roughness:.8});
-  const box=new THREE.Mesh(new THREE.BoxGeometry(2.4,3,1.4), side);
-  g.add(box);
-  const lab=new THREE.Mesh(new THREE.PlaneGeometry(2.1,2.1*400/1024), labelMat(tex,finish));
-  lab.position.set(0,.1,.705); lab.name='label'; g.add(lab);
-  const back=lab.clone(); back.rotation.y=Math.PI; back.position.z=-.705; back.name='label'; g.add(back);
-  return g;
-}
-
-function makeRoll(tex){
-  const g=new THREE.Group();
-  const t=tex.clone(); t.needsUpdate=true; t.wrapS=THREE.RepeatWrapping; t.repeat.set(5,1);
-  const paper=new THREE.Mesh(new THREE.CylinderGeometry(1.2,1.2,1,64,1,true), new THREE.MeshStandardMaterial({map:t, roughness:.6}));
-  g.add(paper);
-  const ringGeo=new THREE.RingGeometry(.45,1.2,64);
-  const ringMat=new THREE.MeshStandardMaterial({color:0xfafafa, roughness:.9, side:THREE.DoubleSide});
-  const r1=new THREE.Mesh(ringGeo,ringMat); r1.rotation.x=-Math.PI/2; r1.position.y=.5; g.add(r1);
-  const r2=r1.clone(); r2.position.y=-.5; g.add(r2);
-  const core=new THREE.Mesh(new THREE.CylinderGeometry(.45,.45,1.02,32,1,true), new THREE.MeshStandardMaterial({color:0xc8a878, roughness:1, side:THREE.DoubleSide}));
-  g.add(core);
-  return g;
-}
-
-function makeSticker(color, text, shape){
-  const c=document.createElement('canvas'); c.width=c.height=256;
-  const x=c.getContext('2d');
-  x.fillStyle=color;
-  if(shape==='circle'){ x.beginPath(); x.arc(128,128,120,0,Math.PI*2); x.fill(); }
-  else { x.beginPath(); x.roundRect ? x.roundRect(10,40,236,176,30) : x.rect(10,40,236,176); x.fill(); }
-  x.fillStyle=isLight(color)?'#1b1e3a':'#fff';
-  x.font='800 46px Manrope, Arial'; x.textAlign='center'; x.textBaseline='middle';
-  x.fillText(text,128,128);
-  const t=new THREE.CanvasTexture(c); t.encoding=THREE.sRGBEncoding;
-  return new THREE.Mesh(new THREE.PlaneGeometry(1,1), new THREE.MeshStandardMaterial({map:t, transparent:true, side:THREE.DoubleSide, roughness:.35}));
-}
-
 function setupRenderer(canvas){
   const r=new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
   r.setPixelRatio(Math.min(window.devicePixelRatio,2));
@@ -615,8 +448,8 @@ function addLights(scene){
    HERO SAHNASI
    ========================================================= */
 /* WebGL ishlamasa ham forma va menyu ishlashi uchun har bir 3D sahna alohida himoyalanadi */
-function safe(fn){ try{ fn(); }catch(err){ console.warn('3D sahna yuklanmadi:', err); } }
-safe(function bagScene(){
+function safe(fn){ try{ fn(); return true; }catch(err){ console.warn('3D sahna yuklanmadi:', err); return false; } }
+const bagOk=safe(function bagScene(){
   const canvas=document.getElementById('bagCanvas');
   const home=document.getElementById('bagHome');
   const land=document.getElementById('bagLand');
@@ -692,12 +525,9 @@ safe(function bagScene(){
       g.attributes.position.needsUpdate=true; g.computeVertexNormals();
     });
   }
-  let curOpen=0, curOpen2=0;
+  let curOpen=0;
   function setOpen(o){
     if(Math.abs(o-curOpen)<.002) return; curOpen=o; applyOpen([frontGeo,backGeo],o);
-  }
-  function setOpen2(o){
-    if(Math.abs(o-curOpen2)<.002) return; curOpen2=o; applyOpen([semFrontGeo,semBackGeo],o);
   }
 
   // oltin tikuvlar (qadoq tepasi va pastki qismi)
@@ -803,11 +633,6 @@ safe(function bagScene(){
   const semFrontTex=new THREE.TextureLoader().load(window.SEMICHKA_TEX || 'img/semichka-tex.jpg');
   semFrontTex.encoding=THREE.sRGBEncoding; semFrontTex.anisotropy=maxAniso;
   const semBackTex=semBackTexture(); semBackTex.anisotropy=maxAniso;
-  const rig2=new THREE.Group(); rig2.visible=false; scene.add(rig2);
-  const bag2=new THREE.Group(); rig2.add(bag2);
-  const semFrontGeo=pouchGeo(1), semBackGeo=pouchGeo(-1);
-  bag2.add(new THREE.Mesh(semFrontGeo, filmMat(semFrontTex)));
-  bag2.add(new THREE.Mesh(semBackGeo, filmMat(semBackTex)));
   const MOUTH_Y=-(TOP-CY)*S;                       // qop tepasi (lokal y)
 
   /* ---- 3D muzqaymoq (shokolad qoplama + yog'och cho'p) ---- */
@@ -864,6 +689,23 @@ safe(function bagScene(){
     const hop=pt>5.35&&pt<6.05?Math.sin(Math.PI*(pt-5.35)/.7):0;
     return {open,tilt,jawIn,heat,orbit:Math.min(1,orbit),hop,done:pt>5.3&&pt<9};
   }
+  /* ---- Semichka urug'i (semichka qadog'iga to'kiladi) ---- */
+  const seedGeo=(()=>{
+    const g=new THREE.SphereGeometry(1,28,20), p=g.attributes.position;
+    for(let i=0;i<p.count;i++){
+      const x=p.getX(i), y=p.getY(i), z=p.getZ(i), t=(y+1)/2, k=1-.55*Math.pow(t,1.6);
+      p.setXYZ(i, x*.36*k, y*.62, z*.17*(1-.3*t));
+    }
+    g.computeVertexNormals(); return g;
+  })();
+  const seedTex=(()=>{
+    const c=document.createElement('canvas'); c.width=256; c.height=64;
+    const x=c.getContext('2d'); x.fillStyle='#161616'; x.fillRect(0,0,256,64);
+    [[.1,9],[.25,4],[.4,10],[.6,10],[.75,4],[.9,9]].forEach(([u,w])=>{ x.fillStyle='#e9e6df'; x.fillRect(u*256-w/2,0,w,64); });
+    x.fillStyle='rgba(120,120,120,.5)'; for(let i=0;i<256;i+=16) x.fillRect(i+6,0,1,64);
+    const t=new THREE.CanvasTexture(c); t.encoding=THREE.sRGBEncoding; return t;
+  })();
+  const seedMat=new THREE.MeshStandardMaterial({map:seedTex, roughness:.45, metalness:.05});
   /* =====================  MAHSULOTLAR SLAYDERI  ===================== */
   const IMG=window.PRODUCTS_IMG||{};
   const PRODUCTS=[
@@ -1045,6 +887,7 @@ safe(function bagScene(){
     if(Math.abs(dx)>50) goTo(cur+(dx<0?1:-1));
   });
   addEventListener('keydown',e=>{
+    if(e.target.closest && e.target.closest('input,textarea,select,[contenteditable]')) return;
     const hr=heroEl.getBoundingClientRect(); if(hr.top>innerHeight*.5 || hr.bottom<innerHeight*.5) return;
     if(e.key==='ArrowRight') goTo(cur+1); else if(e.key==='ArrowLeft') goTo(cur-1);
   });
@@ -1090,54 +933,6 @@ safe(function bagScene(){
     return st;
   }
 
-  /* ---- Semichka qopi: og'iz ochiladi -> urug'lar yog'iladi -> yopiladi -> kavsharlanadi ---- */
-  const seedGeo=(()=>{
-    const g=new THREE.SphereGeometry(1,28,20), p=g.attributes.position;
-    for(let i=0;i<p.count;i++){
-      const x=p.getX(i), y=p.getY(i), z=p.getZ(i), t=(y+1)/2, k=1-.55*Math.pow(t,1.6);
-      p.setXYZ(i, x*.36*k, y*.62, z*.17*(1-.3*t));
-    }
-    g.computeVertexNormals(); return g;
-  })();
-  const seedTex=(()=>{
-    const c=document.createElement('canvas'); c.width=256; c.height=64;
-    const x=c.getContext('2d'); x.fillStyle='#161616'; x.fillRect(0,0,256,64);
-    [[.1,9],[.25,4],[.4,10],[.6,10],[.75,4],[.9,9]].forEach(([u,w])=>{ x.fillStyle='#e9e6df'; x.fillRect(u*256-w/2,0,w,64); });
-    x.fillStyle='rgba(120,120,120,.5)'; for(let i=0;i<256;i+=16) x.fillRect(i+6,0,1,64);
-    const t=new THREE.CanvasTexture(c); t.encoding=THREE.sRGBEncoding; return t;
-  })();
-  const seedMat=new THREE.MeshStandardMaterial({map:seedTex, roughness:.45, metalness:.05});
-  const pile2=new THREE.Mesh(new THREE.CircleGeometry(1,40), new THREE.MeshStandardMaterial({color:0x151208,roughness:.9}));
-  pile2.rotation.x=-Math.PI/2; pile2.position.y=MOUTH_Y-.32; pile2.visible=false; bag2.add(pile2);
-  const rain=[];
-  for(let i=0;i<38;i++){
-    const s=new THREE.Mesh(seedGeo,seedMat);
-    s.userData={t0:.75+i*.07, x:(Math.random()-.5)*1.3, z:(Math.random()-.5)*.2, h:Math.random()*1.4, rx:Math.random()*6, rs:4+Math.random()*6};
-    s.scale.setScalar(.3+Math.random()*.12); s.visible=false;
-    bag2.add(s); rain.push(s);
-  }
-  const jawMat2=new THREE.MeshStandardMaterial({color:0xb9c0c8, roughness:.25, metalness:.9, emissive:0xff6a00, emissiveIntensity:0});
-  const jaws2=[1,-1].map(sd=>{
-    const j=new THREE.Mesh(new THREE.BoxGeometry(3.3,.22,.1),jawMat2);
-    j.userData.sd=sd; j.position.y=MOUTH_Y-.14; j.visible=false; bag2.add(j); return j;
-  });
-  function updatePack2(pt){
-    const st=packState(pt);
-    setOpen2(st.open);
-    pile2.visible=st.open>.05; pile2.scale.set(1.05*st.open+.01,.3*st.open+.01,1);
-    rain.forEach(s=>{
-      const u=s.userData, dt=pt-u.t0;
-      const y=MOUTH_Y+1.6+u.h-6*dt*dt;
-      s.visible=dt>0 && y>MOUTH_Y-.2;
-      if(s.visible){ s.position.set(u.x*(.4+.6*st.open), y, u.z); s.rotation.set(u.rx+dt*u.rs, dt*3, u.rx); }
-    });
-    jaws2.forEach(j=>{
-      j.visible=pt>4 && pt<5.6;
-      j.position.z=j.userData.sd*(.75-.66*st.jawIn);
-    });
-    jawMat2.emissiveIntensity=st.heat*.7;
-    return st;
-  }
   /* ---- Ekran <-> 3D dunyo ---- */
   const visH=()=>2*CAMZ*Math.tan(FOV*Math.PI/360);
   function place(el){
@@ -1165,7 +960,7 @@ safe(function bagScene(){
   }
   addEventListener('resize',resize); resize();
 
-  let p=0, smx=0, smy=0, lastT=0, showT=0;
+  let p=0, smx=0, smy=0, lastT=0, showT=0, lastFall='', lastOff=null;
   const clock=new THREE.Clock();
   (function loop(){
     requestAnimationFrame(loop);
@@ -1176,12 +971,13 @@ safe(function bagScene(){
     const heroR=heroEl.getBoundingClientRect(), h0=heroR.top+scrollY;
     const target=clamp((scrollY-h0)/Math.max(1,landCenter-innerHeight/2-h0));
     p+=(target-p)*.12; if(Math.abs(target-p)<.0005) p=target;
-    root.style.setProperty('--fall',p.toFixed(3));
+    // CSS o'zgaruvchisini faqat qiymat o'zgarganda yozamiz (aks holda har kadrda butun sahifa qayta hisoblanadi)
+    const fallStr=p.toFixed(3);
+    if(fallStr!==lastFall){ lastFall=fallStr; root.style.setProperty('--fall',fallStr); }
 
     // hero hali ekranga kirmagan (printer ko'rinib turibdi) yoki qop qo'nish joyidan chiqib ketgan — chizmaymiz
     const off=(p<.001 && heroR.top>innerHeight*.9) || (p>.99 && (B.rect.bottom<-80 || B.rect.top>innerHeight+80));
-    canvas.style.visibility=off?'hidden':'visible';
-    canvas.style.opacity='1';
+    if(off!==lastOff){ lastOff=off; canvas.style.visibility=off?'hidden':'visible'; }
     if(off) return;
 
     // qadoqlash sikli faqat hero'da (scroll boshlansa — tezda yakunlanadi)
@@ -1221,6 +1017,8 @@ safe(function bagScene(){
     renderer.render(scene,cam);
   })();
 });
+
+if(!bagOk) document.documentElement.classList.add('no-webgl');
 
 /* =========================================================
    3D BOSMA LINIYASI: rulon -> roliklar -> korpus -> etiketka chop etiladi, kesiladi va qutiga tushib uyiladi
@@ -1341,7 +1139,6 @@ safe(function printerScene(){
   box(3.4,.025,.03,new THREE.MeshBasicMaterial({color:0xff5b8a}),1.2,.1,.955);
   const logoTex=tex(512,128,(x,w,h)=>{ x.fillStyle='#e8eaee'; x.font='800 74px Manrope, Arial'; x.textBaseline='middle'; x.fillText('LABEL PRO',6,h/2); });
   const logo=new THREE.Mesh(new THREE.PlaneGeometry(.95,.24),new THREE.MeshBasicMaterial({map:logoTex,transparent:true})); logo.position.set(.35,2.95,.862); machine.add(logo);
-  box(.4,.35,.4,dark2,-.25+.0,1.4+.0,.0).visible=false;
 
   /* ---- 4) O'ng blok ---- */
   box(2.3,1.1,1.7,dark,4.05,.55,0);
@@ -1415,7 +1212,7 @@ safe(function printerScene(){
   const cp=new THREE.Vector3(), cl=new THREE.Vector3();
   const sstep=(a,b,x)=>{ const t=Math.max(0,Math.min(1,(x-a)/(b-a))); return t*t*(3-2*t); };
 
-  let sp=0, idleFeed=0, lastShown=-1, rx=0, ry=0, introT=0, autoFeed=0;
+  let sp=0, idleFeed=0, lastShown=-1, rx=0, ry=0, introT=0, autoFeed=0, lastPP='', lastScreen=0;
   const INTRO=2.6;                                   // aparat kirib kelish davomiyligi (soniya)
   const easeOutBack=x=>{ const c1=1.2, c3=c1+1; return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2); };
   const clock=new THREE.Clock();
@@ -1426,7 +1223,8 @@ safe(function printerScene(){
     if(r.bottom<0 || r.top>innerHeight) return;
     const target=Math.max(0,Math.min(1,-r.top/Math.max(1,r.height-innerHeight)));
     sp+=(target-sp)*.1;
-    section.style.setProperty('--pp',sp.toFixed(3));
+    const ppStr=sp.toFixed(3);
+    if(ppStr!==lastPP){ lastPP=ppStr; section.style.setProperty('--pp',ppStr); }
     // 1) aparat chapdan sirg'alib kirib keladi, 2) o'zi chop etishni boshlaydi (scrollsiz ham)
     introT+=dt;
     const ie=Math.min(1,introT/INTRO), ix=easeOutBack(ie), ready=introT>=INTRO;
@@ -1467,8 +1265,9 @@ safe(function printerScene(){
     led.material.color.setHex(printing && Math.sin(t*14)>0 ? 0x3ddc97 : 0x1b5e45);
     machine.position.y=printing?Math.sin(t*60)*.003:0;
     const nn=n+(e>.05?1:0);
-    if(nn!==lastShown || Math.floor(t*4)%2===0){
-      lastShown=nn;
+    // ekran teksturasi soniyasiga ~8 marta yangilanadi (oldin deyarli har kadrda GPU'ga qayta yuklanardi)
+    if(nn!==lastShown || t-lastScreen>.125){
+      lastShown=nn; lastScreen=t;
       drawScreen(nn,e/P,Math.floor(t*3)%2===0);
       countEl.textContent=n;
       barEl.style.width=(e/P*100).toFixed(1)+'%';
@@ -1492,7 +1291,7 @@ safe(function carousel(){
   const car=document.getElementById('carousel'), ring=document.getElementById('ring');
   const GAL=[["moroj","🍓 Muzqaymoq"],["semichka","🌻 Semichka"],["tazar","🧺 TAZAR"],["shashlik","🍢 Shashlik"],["shurva","🍲 Shurva"],["suxarik","🍗 Suxarik"],["liader","🍵 Liader"],["vellora","💧 Vellora"],["crystal","🚗 Crystal"],["lapsha","🍜 Mazali Lapsha"],["mayonez","🥚 Mazali Mayonez"],["sok","🧃 Meva soki"]];
   const TH_=window.THUMBS||{};
-  ring.innerHTML=GAL.map((g,i)=>`<figure class="slide" style="--i:${i}"><img src="${TH_[g[0]]||('img/'+g[0]+'.png')}" alt="${g[1]}"><figcaption>${g[1]}</figcaption></figure>`).join("");
+  ring.innerHTML=GAL.map((g,i)=>`<figure class="slide" style="--i:${i}"><img src="${TH_[g[0]]||('img/'+g[0]+'.png')}" alt="${g[1]}" loading="lazy" decoding="async"><figcaption>${g[1]}</figcaption></figure>`).join("");
   const slides=[...ring.querySelectorAll(".slide")];
   let ang=0, vel=0, drag=false, px=0, last=performance.now(), visible=false, rad=520, radOk=false;
   addEventListener('resize',()=>{ radOk=false; });
