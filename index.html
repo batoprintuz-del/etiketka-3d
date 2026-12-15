@@ -142,6 +142,7 @@
   .ring{position:absolute;left:50%;top:46%;width:230px;height:319px;margin:-160px 0 0 -115px;transform-style:preserve-3d;will-change:transform}
   .slide{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(calc(var(--i) * var(--step,30deg))) translateZ(var(--rad,520px))}
   .slide img{width:100%;height:100%;object-fit:contain;filter:hue-rotate(var(--h,0deg)) drop-shadow(0 26px 30px rgba(0,0,0,.55));pointer-events:none}
+  .slide img.ph{object-fit:cover;border-radius:16px}
   .slide figcaption{position:absolute;left:50%;bottom:-62px;transform:translateX(-50%);white-space:nowrap;font-weight:800;font-size:15px;
     padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line)}
   .carousel-hint{text-align:center;color:var(--muted);font-size:14px;margin-top:6px}
@@ -1463,9 +1464,9 @@ safe(function printerScene(){
    ========================================================= */
 safe(function carousel(){
   const car=document.getElementById('carousel'), ring=document.getElementById('ring');
-  const GAL=[["moroj","🍓 Muzqaymoq"],["semichka","🌻 Semichka"],["tazar","🧺 TAZAR"],["shashlik","🍢 Shashlik"],["liader","🍵 Liader"],["vellora","💧 Vellora"],["crystal","🚗 Crystal"],["lapsha","🍜 Mazali Lapsha"],["mayonez","🥚 Mazali Mayonez"],["sok","🧃 Meva soki"]];
-  const TH_=window.THUMBS||{};
-  ring.innerHTML=GAL.map((g,i)=>`<figure class="slide" style="--i:${i}"><img src="${TH_[g[0]]||('img/'+g[0]+'.png')}" alt="${g[1]}" loading="lazy" decoding="async"><figcaption>${g[1]}</figcaption></figure>`).join("");
+  const GAL=[["moroj","🍓 Muzqaymoq"],["semichka","🌻 Semichka"],["tazar","🧺 TAZAR"],["shashlik","🍢 Shashlik"],["liader","🍵 Liader"],["vellora","💧 Vellora"],["crystal","🚗 Crystal"],["lapsha","🍜 Mazali Lapsha"],["mayonez","🥚 Mazali Mayonez"],["sok","🧃 Meva soki"],["morsbarbaris","🍹 Mors Barbaris 2L"],["qoqon","🥤 Qo'qon Barbaris"],["tot","🥫 TOT Provansal"],["choy","🍵 Toshkent qora choyi"]];
+  const TH_=window.THUMBS||{}, PHOTO={morsbarbaris:1,qoqon:1,tot:1,choy:1};
+  ring.innerHTML=GAL.map((g,i)=>`<figure class="slide" style="--i:${i}"><img class="${PHOTO[g[0]]?'ph':''}" src="${TH_[g[0]]||('img/'+g[0]+(PHOTO[g[0]]?'.jpg':'.png'))}" alt="${g[1]}" loading="lazy" decoding="async"><figcaption>${g[1]}</figcaption></figure>`).join("");
   const slides=[...ring.querySelectorAll(".slide")], STEP=360/slides.length;
   ring.style.setProperty('--step',STEP+'deg');
   let ang=0, vel=0, drag=false, px=0, last=performance.now(), visible=false, rad=520, radOk=false;
