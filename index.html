@@ -587,7 +587,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="img/morojna-sm.js?v=202612131851"></script>
 <script src="img/semichka-tex.js?v=202612131851"></script>
-<script src="img/products.js?v=202612150930"></script>
+<script src="img/products.js?v=202612151010"></script>
 <script src="img/thumbs.js?v=202612150930"></script>
 <script src="img/morojna-tex.js?v=202612131851"></script>
 <script>
@@ -906,7 +906,8 @@ const bagOk=safe(function bagScene(){
       body:0xff8a8a, clear:true, cap:0xff6a00, handle:false, liquid:0xe8222c},
     {name:'TOT · Provansal mayonez', kind:'bottle', img:'totlab', lw:390, lh:566, labelH:2.3, labelY:-.55,
       body:0xfafafa, clear:false, cap:0x2a3bd0, handle:false, liquid:0xfff3d0},
-    {name:'Toshkent · Qora choy', kind:'pouch', content:'leaf', img:'choy', colors:[0x2b2418,0x3a3220,0x1f1a10], pile:0x17120a, gs:.07}
+    {name:'Toshkent · Qora choy', kind:'bottle', jar:true, img:'choylab', lw:742, lh:490, labelH:1.5, labelY:-.05,
+      body:0x9fc4d8, op:.16, clear:true, cap:0xa8791f, handle:false, liquid:0x2a1d12}
   ];
   function loadImg(src,cb){ const im=new Image(); im.onload=()=>cb(im); im.src=src; }
   function artTexture(key,sharp,dim){                       // qop yuzi uchun: butun rasm + xira fon
@@ -929,35 +930,37 @@ const bagOk=safe(function bagScene(){
   // 3D idish (butilka): qopqoq ochiladi, suyuqlik quyiladi, qopqoq yopiladi
   function makeBottleModel(P){
     const g=new THREE.Group();
-    const prof=[[0,-2],[.9,-2],[.95,-1.92],[.95,.85],[.78,1.2],[.5,1.42],[.38,1.5],[.38,1.72]].map(p=>new THREE.Vector2(p[0],p[1]));
+    const J=!!P.jar, R=J?1.3:.95;
+    const prof=(J?[[0,-1.25],[1.25,-1.25],[1.3,-1.17],[1.3,.95],[1.22,1.05],[1.15,1.1]]:[[0,-2],[.9,-2],[.95,-1.92],[.95,.85],[.78,1.2],[.5,1.42],[.38,1.5],[.38,1.72]]).map(p=>new THREE.Vector2(p[0],p[1]));
     const bodyMat=P.clear
-      ? new THREE.MeshPhysicalMaterial({color:P.body,transparent:true,opacity:.42,roughness:.03,clearcoat:1,clearcoatRoughness:.02,envMapIntensity:1.6,side:THREE.DoubleSide,depthWrite:false})
+      ? new THREE.MeshPhysicalMaterial({color:P.body,transparent:true,opacity:P.op||.42,roughness:.03,clearcoat:1,clearcoatRoughness:.02,envMapIntensity:1.6,side:THREE.DoubleSide,depthWrite:false})
       : new THREE.MeshPhysicalMaterial({color:P.body,roughness:.3,clearcoat:.8,clearcoatRoughness:.12,envMapIntensity:1.2,side:THREE.DoubleSide});
     g.add(new THREE.Mesh(new THREE.LatheGeometry(prof,64),bodyMat));
-    const liq=new THREE.Mesh(new THREE.CylinderGeometry(.9,.9,1,40),new THREE.MeshStandardMaterial({color:P.liquid,roughness:.15,transparent:true,opacity:.85}));
+    const liq=new THREE.Mesh(new THREE.CylinderGeometry(R-.05,R-.05,1,40),new THREE.MeshStandardMaterial({color:P.liquid,roughness:.15,transparent:true,opacity:.85}));
     liq.visible=false; g.add(liq);
-    const lh=P.labelH, lw=lh*P.lw/P.lh, arc=lw/.97;
-    const lab=new THREE.Mesh(new THREE.CylinderGeometry(.965,.965,lh,48,1,true,-arc/2,arc),
+    const lh=P.labelH, lw=lh*P.lw/P.lh, arc=lw/(R+.02);
+    const lab=new THREE.Mesh(new THREE.CylinderGeometry(R+.015,R+.015,lh,48,1,true,-arc/2,arc),
       new THREE.MeshStandardMaterial({map:labelTexture(P.img,P.lw,P.lh),roughness:.35,side:THREE.DoubleSide}));
     lab.position.y=P.labelY; g.add(lab);
-    const capGeo=new THREE.CylinderGeometry(.43,.43,.3,96,1);
+    const capR=J?1.34:.43, capGeo=new THREE.CylinderGeometry(capR,capR,J?.4:.3,96,1);
     { const cp=capGeo.attributes.position;                  // qopqoq yon qirralari (knurling)
       for(let i=0;i<cp.count;i++){ const x=cp.getX(i), z=cp.getZ(i), r=Math.hypot(x,z);
-        if(r>.3){ const k=1+.035*Math.cos(Math.atan2(z,x)*40); cp.setX(i,x*k); cp.setZ(i,z*k); } }
+        if(r>capR*.7){ const k=1+.035*Math.cos(Math.atan2(z,x)*(J?90:40)); cp.setX(i,x*k); cp.setZ(i,z*k); } }
       capGeo.computeVertexNormals(); }
     const cap=new THREE.Mesh(capGeo,new THREE.MeshPhysicalMaterial({color:P.cap,roughness:.35,metalness:.1,clearcoat:.6,clearcoatRoughness:.25}));
-    cap.position.y=1.87; g.add(cap);
+    cap.position.y=J?1.3:1.87; g.add(cap);
     // bo'yin halqasi va tubidagi qirralar
-    const neck=new THREE.Mesh(new THREE.TorusGeometry(.4,.03,10,48),bodyMat); neck.rotation.x=Math.PI/2; neck.position.y=1.6; g.add(neck);
-    for(let k=0;k<3;k++){ const rb=new THREE.Mesh(new THREE.TorusGeometry(.93,.025,8,64),bodyMat); rb.rotation.x=Math.PI/2; rb.position.y=-1.75+k*.12; g.add(rb); }
+    if(!J){ const neck=new THREE.Mesh(new THREE.TorusGeometry(.4,.03,10,48),bodyMat); neck.rotation.x=Math.PI/2; neck.position.y=1.6; g.add(neck);
+    for(let k=0;k<3;k++){ const rb=new THREE.Mesh(new THREE.TorusGeometry(.93,.025,8,64),bodyMat); rb.rotation.x=Math.PI/2; rb.position.y=-1.75+k*.12; g.add(rb); } }
     if(P.handle){
       const h=new THREE.Mesh(new THREE.TorusGeometry(.62,.075,10,32,Math.PI),new THREE.MeshStandardMaterial({color:P.cap,roughness:.35}));
       h.scale.set(1,1.25,1); h.position.y=1.1; g.add(h);
     }
     const stream=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,1,16),new THREE.MeshStandardMaterial({color:P.liquid,roughness:.1,transparent:true,opacity:.85}));
     stream.visible=false; g.add(stream);
+    if(J){ g.position.y=-.05; g.scale.setScalar(1.25); }
     g.visible=false; bag.add(g);
-    return {g,liq,cap,stream};
+    return {g,liq,cap,stream,J};
   }
   const pileMat=pile.material;
   // qop uchun to'kiladigan zarralar (kukun / ziravor / barg)
@@ -1091,10 +1094,10 @@ const bagOk=safe(function bagScene(){
     if(P.kind==='bottle'){
       setOpen(0);
       const B=P.model, k=st.open;
-      B.cap.position.set(k*.55, 1.87+k*1.1, 0);
+      B.cap.position.set(k*.55, (B.J?1.3:1.87)+k*1.1, 0);
       B.cap.rotation.set(0, (pt>3.6&&pt<4.6)?(pt-3.6)*14:0, -k*.7);
-      const fill=sstep(.9,3.6,pt), fh=fill*2.7, top=-1.9+fh;
-      B.liq.visible=fill>.001; B.liq.scale.set(1,Math.max(.001,fh),1); B.liq.position.y=-1.9+fh/2;
+      const fill=sstep(.9,3.6,pt), BY=B.J?-1.2:-1.9, fh=fill*(B.J?2.1:2.7), top=BY+fh;
+      B.liq.visible=fill>.001; B.liq.scale.set(1,Math.max(.001,fh),1); B.liq.position.y=BY+fh/2;
       B.stream.visible=pt>.8 && pt<3.7;
       const L=2.9-top; B.stream.scale.set(1,Math.max(.01,L),1); B.stream.position.y=(2.9+top)/2;
       pile.visible=false; pushBar.visible=false; rainM.forEach(s=>s.visible=false);
