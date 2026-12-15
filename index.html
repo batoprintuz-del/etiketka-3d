@@ -142,7 +142,6 @@
   .ring{position:absolute;left:50%;top:46%;width:230px;height:319px;margin:-160px 0 0 -115px;transform-style:preserve-3d;will-change:transform}
   .slide{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(calc(var(--i) * var(--step,30deg))) translateZ(var(--rad,520px))}
   .slide img{width:100%;height:100%;object-fit:contain;filter:hue-rotate(var(--h,0deg)) drop-shadow(0 26px 30px rgba(0,0,0,.55));pointer-events:none}
-  .slide img.ph{object-fit:cover;border-radius:16px}
   .slide figcaption{position:absolute;left:50%;bottom:-62px;transform:translateX(-50%);white-space:nowrap;font-weight:800;font-size:15px;
     padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line)}
   .carousel-hint{text-align:center;color:var(--muted);font-size:14px;margin-top:6px}
@@ -588,8 +587,8 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="img/morojna-sm.js?v=202612131851"></script>
 <script src="img/semichka-tex.js?v=202612131851"></script>
-<script src="img/products.js?v=202612131851"></script>
-<script src="img/thumbs.js?v=202612131851"></script>
+<script src="img/products.js?v=202612150930"></script>
+<script src="img/thumbs.js?v=202612150930"></script>
 <script src="img/morojna-tex.js?v=202612131851"></script>
 <script>
 /* =========================================================
@@ -900,7 +899,14 @@ const bagOk=safe(function bagScene(){
     {name:'Vellora · Sweet water', kind:'bottle', img:'vellora', lw:368, lh:545, labelH:1.9, labelY:-.55,
       body:0x6fb4ff, clear:true, cap:0x1a2a9a, handle:true, liquid:0x8fcaff},
     {name:'CRYSTAL · Antifreeze', kind:'bottle', img:'crystal', lw:296, lh:614, labelH:2.1, labelY:-.55,
-      body:0xf1f1f5, clear:false, cap:0xd0161c, handle:false, liquid:0xe0202a}
+      body:0xf1f1f5, clear:false, cap:0xd0161c, handle:false, liquid:0xe0202a},
+    {name:'MORS · Barbaris 2 L', kind:'bottle', img:'morslab', lw:402, lh:324, labelH:1.95, labelY:-.45,
+      body:0xc8c8d0, clear:true, cap:0x555560, handle:false, liquid:0xa3111e},
+    {name:"Qo'qon · Barbaris gaz voda", kind:'bottle', img:'qoqonlab', lw:362, lh:475, labelH:2.4, labelY:-.55,
+      body:0xff8a8a, clear:true, cap:0xff6a00, handle:false, liquid:0xe8222c},
+    {name:'TOT · Provansal mayonez', kind:'bottle', img:'totlab', lw:390, lh:566, labelH:2.3, labelY:-.55,
+      body:0xfafafa, clear:false, cap:0x2a3bd0, handle:false, liquid:0xfff3d0},
+    {name:'Toshkent · Qora choy', kind:'pouch', content:'leaf', img:'choy', colors:[0x2b2418,0x3a3220,0x1f1a10], pile:0x17120a, gs:.07}
   ];
   function loadImg(src,cb){ const im=new Image(); im.onload=()=>cb(im); im.src=src; }
   function artTexture(key,sharp,dim){                       // qop yuzi uchun: butun rasm + xira fon
@@ -975,7 +981,7 @@ const bagOk=safe(function bagScene(){
     b.onclick=()=>goTo(i); slDots.appendChild(b);
   });
   // mahsulotlar qatori (rasmdagidek yonma-yon); bosilsa shu mahsulot qadoqlanadi
-  const shelf=document.getElementById('shelf'), TH_KEYS=['moroj','semichka','tazar','shashlik','liader','vellora','crystal'];
+  const shelf=document.getElementById('shelf'), TH_KEYS=['moroj','semichka','tazar','shashlik','liader','vellora','crystal','mors','qoqon','tot','choy'];
   const shelfBtns=PRODUCTS.map((P,i)=>{
     const b=document.createElement('button'); b.className='sh-item'; b.title=P.name; b.setAttribute('aria-label',P.name);
     const im=new Image(); im.alt=P.name; im.src=(window.THUMBS||{})[TH_KEYS[i]]||''; b.appendChild(im);
@@ -1004,7 +1010,19 @@ const bagOk=safe(function bagScene(){
      ch:['PET idish','Yorliq (etiketka)','2 L / 5 L','Tutqich'], f:[['5 L','idish hajmi'],['5 rang','yorliq bosmasi'],['2 kun','maketdan tayyorgacha']]},
     {c:'#ff3b3b',k:'Bizning ish · Crystal',t:'CRYSTAL',s:" antifriz — ishonchli yorliq",
      p:"Qizil-qora yorliq, sovuqdan himoya belgilari va ikki tomonli ma'lumot — avtokimyo uchun aniq va kuchli ko'rinish.",
-     ch:['Plastik kanistr','Old/orqa yorliq','Qizil qopqoq','Shtrix-kod'], f:[['1 L','idish hajmi'],['5 rang','yorliq bosmasi'],['3 kun','maketdan tayyorgacha']]}
+     ch:['Plastik kanistr','Old/orqa yorliq','Qizil qopqoq','Shtrix-kod'], f:[['1 L','idish hajmi'],['5 rang','yorliq bosmasi'],['3 kun','maketdan tayyorgacha']]},
+    {c:'#c2182b',k:'Bizning ish · Navvat Choy',t:'MORS',s:" barbaris ichimligi — 2 litrlik idish",
+     p:"To'q qizil ichimlik, sariq chegarali to'q jigarrang yorliq va yashil nishon: katta idishda ham brend birinchi ko'zga tashlanadi.",
+     ch:['PET idish 2 L','Yorliq (etiketka)','Oltin ramka','Shtrix-kod'], f:[['2 L','idish hajmi'],['Old yorliq','to\'liq o\'rama'],['3 kun','maketdan tayyorgacha']]},
+    {c:'#ff7a1a',k:'Bizning ish · Qo\'qon',t:"QO'QON",s:" barbaris gaz voda — to'q sariq nishon",
+     p:"Sharqona naqshli to'q sariq nishon, barbaris mevalari tasviri va shaffof PET idish: yorliq ichimlikning ta'mini darrov ko'rsatadi.",
+     ch:['PET idish 1,5 L','Yorliq (etiketka)','To\'q sariq qopqoq','Gaz voda'], f:[['1,5 L','idish hajmi'],['Old yorliq','to\'liq o\'rama'],['3 kun','maketdan tayyorgacha']]},
+    {c:'#5fae4f',k:'Bizning ish · TOT',t:'TOT',s:" provansal mayonez — yashil yorliq",
+     p:"Oq idish ustida yashil yorliq: yirik TOT yozuvi, sabzavot tasviri va tarkib matni. Mayonez idishi uchun toza va ishtahali ko'rinish.",
+     ch:['Plastik idish','Yorliq (etiketka)','Ko\'k qopqoq','Tarkib matni'], f:[['900 ml','idish hajmi'],['Old yorliq','to\'liq o\'rama'],['3 kun','maketdan tayyorgacha']]},
+    {c:'#d4af37',k:'Bizning ish · Toshkent choyi',t:'TOSHKENT',s:" qora choyi — shisha idishdagi yorliq",
+     p:"Toshkent me'morchiligi, choy dalasi va qizil lenta: oltin qopqoqli shisha idishga yopishtirilgan yorliq choyning o'zini ham ko'rsatadi.",
+     ch:['Shisha idish','Yorliq (etiketka)','Oltin qopqoq','Shaffof yorliq'], f:[['Shisha','idish turi'],['Old yorliq','to\'liq o\'rama'],['3 kun','maketdan tayyorgacha']]}
   ];
   const scBox=document.getElementById('scBox');
   function fillInfo(i){
@@ -1464,9 +1482,9 @@ safe(function printerScene(){
    ========================================================= */
 safe(function carousel(){
   const car=document.getElementById('carousel'), ring=document.getElementById('ring');
-  const GAL=[["moroj","🍓 Muzqaymoq"],["semichka","🌻 Semichka"],["tazar","🧺 TAZAR"],["shashlik","🍢 Shashlik"],["liader","🍵 Liader"],["vellora","💧 Vellora"],["crystal","🚗 Crystal"],["lapsha","🍜 Mazali Lapsha"],["mayonez","🥚 Mazali Mayonez"],["sok","🧃 Meva soki"],["morsbarbaris","🍹 Mors Barbaris 2L"],["qoqon","🥤 Qo'qon Barbaris"],["tot","🥫 TOT Provansal"],["choy","🍵 Toshkent qora choyi"]];
-  const TH_=window.THUMBS||{}, PHOTO={morsbarbaris:1,qoqon:1,tot:1,choy:1};
-  ring.innerHTML=GAL.map((g,i)=>`<figure class="slide" style="--i:${i}"><img class="${PHOTO[g[0]]?'ph':''}" src="${TH_[g[0]]||('img/'+g[0]+(PHOTO[g[0]]?'.jpg':'.png'))}" alt="${g[1]}" loading="lazy" decoding="async"><figcaption>${g[1]}</figcaption></figure>`).join("");
+  const GAL=[["moroj","🍓 Muzqaymoq"],["semichka","🌻 Semichka"],["tazar","🧺 TAZAR"],["shashlik","🍢 Shashlik"],["liader","🍵 Liader"],["vellora","💧 Vellora"],["crystal","🚗 Crystal"],["lapsha","🍜 Mazali Lapsha"],["mayonez","🥚 Mazali Mayonez"],["sok","🧃 Meva soki"],["mors","🍹 Mors Barbaris 2L"],["qoqon","🥤 Qo'qon Barbaris"],["tot","🥫 TOT Provansal"],["choy","🍵 Toshkent qora choyi"]];
+  const TH_=window.THUMBS||{};
+  ring.innerHTML=GAL.map((g,i)=>`<figure class="slide" style="--i:${i}"><img src="${TH_[g[0]]||('img/'+g[0]+'.png')}" alt="${g[1]}" loading="lazy" decoding="async"><figcaption>${g[1]}</figcaption></figure>`).join("");
   const slides=[...ring.querySelectorAll(".slide")], STEP=360/slides.length;
   ring.style.setProperty('--step',STEP+'deg');
   let ang=0, vel=0, drag=false, px=0, last=performance.now(), visible=false, rad=520, radOk=false;
