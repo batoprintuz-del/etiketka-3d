@@ -792,34 +792,31 @@ const bagOk=safe(function bagScene(){
   bag.add(frontMesh); bag.add(backMesh);
 
   /* ---- Ikkinchi qop: Semichka (muzqaymoq yonida turadi) ---- */
-  function semBackTexture(){
+  function makeBack(o){
     const c=document.createElement('canvas'); c.width=TW; c.height=TH;
     const x=c.getContext('2d');
     const g=x.createLinearGradient(0,0,TW,0);
-    g.addColorStop(0,'#14a650'); g.addColorStop(.5,'#22c463'); g.addColorStop(1,'#14a650');
+    g.addColorStop(0,o.bg[0]); g.addColorStop(.5,o.bg[1]); g.addColorStop(1,o.bg[0]);
     x.fillStyle=g; x.fillRect(0,0,TW,TH);
-    x.fillStyle='rgba(255,255,255,.95)';
+    x.fillStyle=o.panel||'rgba(255,255,255,.95)';
     x.beginPath(); x.roundRect ? x.roundRect(110,250,TW-220,560,28) : x.rect(110,250,TW-220,560); x.fill();
-    x.fillStyle='#0f7a3a'; x.textAlign='center';
-    x.font='italic 900 74px Manrope, Arial'; x.fillText('SEMICHKA',TW/2,340);
-    x.fillStyle='#c62828'; x.font='800 34px Manrope, Arial'; x.fillText('DUBAI NUTS',TW/2,392);
-    x.fillStyle='#222'; x.font='600 25px Manrope, Arial';
-    ['Qovurilgan kungaboqar urug\'i','Tarkibi: kungaboqar urug\'i, tuz','Energiya qiymati: 580 kkal / 100 g','Saqlash: quruq, salqin joyda','Netto: 250 g']
-      .forEach((s,i)=>x.fillText(s,TW/2,460+i*44));
-    // yuqori yashil qism: urug'lar va "100% tabiiy" nishoni
-    const seed1=(cx,cy,r,sc)=>{ x.save(); x.translate(cx,cy); x.rotate(r); x.fillStyle='rgba(255,255,255,.9)';
+    x.fillStyle=o.ink; x.textAlign='center';
+    x.font='italic 900 '+(o.tsz||74)+'px Manrope, Arial'; x.fillText(o.title,TW/2,340);
+    x.fillStyle=o.accent; x.font='800 34px Manrope, Arial'; x.fillText(o.sub,TW/2,392);
+    x.fillStyle=o.text||'#222'; x.font='600 25px Manrope, Arial';
+    o.lines.forEach((t,i)=>x.fillText(t,TW/2,460+i*44));
+    const seed1=(cx,cy,r,sc)=>{ x.save(); x.translate(cx,cy); x.rotate(r); x.fillStyle=o.deco||'rgba(255,255,255,.9)';
       x.beginPath(); x.ellipse(0,0,15*sc,34*sc,0,0,Math.PI*2); x.fill();
-      x.fillStyle='rgba(30,30,30,.55)'; x.beginPath(); x.ellipse(0,0,4*sc,28*sc,0,0,Math.PI*2); x.fill(); x.restore(); };
+      x.fillStyle='rgba(30,30,30,.45)'; x.beginPath(); x.ellipse(0,0,4*sc,28*sc,0,0,Math.PI*2); x.fill(); x.restore(); };
     [[80,130,.6],[150,190,-.4],[225,120,.9],[540,135,-.7],[620,195,.5],[690,125,-.9],[40,215,.2],[715,215,-.3]].forEach(a=>seed1(a[0],a[1],a[2],1.1));
     x.fillStyle='#d4af37'; x.beginPath(); x.arc(TW/2,168,58,0,Math.PI*2); x.fill();
-    x.fillStyle='#0f7a3a'; x.beginPath(); x.arc(TW/2,168,48,0,Math.PI*2); x.fill();
-    x.fillStyle='#fff'; x.font='900 34px Manrope, Arial'; x.fillText('100%',TW/2,170);
-    x.font='800 15px Manrope, Arial'; x.fillText('TABIIY',TW/2,194);
-    // shtrix-kod va QR
+    x.fillStyle=o.badgeBg||o.ink; x.beginPath(); x.arc(TW/2,168,48,0,Math.PI*2); x.fill();
+    x.fillStyle='#fff'; x.font='900 34px Manrope, Arial'; x.fillText(o.badge[0],TW/2,170);
+    x.font='800 15px Manrope, Arial'; x.fillText(o.badge[1],TW/2,194);
     x.fillStyle='#fff'; x.fillRect(140,668,330,110);
     let bx=152, sd=7; x.fillStyle='#111';
     while(bx<456){ sd=(sd*9301+49297)%233280; const w=2+sd%4; x.fillRect(bx,676,w,70); bx+=w+2+sd%4; }
-    x.font='600 17px Manrope, Arial'; x.fillStyle='#111'; x.fillText('4 780012 345682',305,768);
+    x.font='600 17px Manrope, Arial'; x.fillStyle='#111'; x.fillText(o.code||'4 780012 345682',305,768);
     const qx=500, qy=668, qs=110, cells=11, cs=qs/cells; sd=3;
     x.fillStyle='#111';
     for(let i=0;i<cells;i++) for(let j=0;j<cells;j++){
@@ -827,12 +824,11 @@ const bagOk=safe(function bagScene(){
       sd=(sd*9301+49297)%233280;
       if(fin? !((i===1&&j===1)||(i===cells-2&&j===1)||(i===1&&j===cells-2)) : sd%2) x.fillRect(qx+i*cs,qy+j*cs,cs-.5,cs-.5);
     }
-    // pastki yashil qism: belgilar
     x.textBaseline='alphabetic';
-    [['♻','Qayta ishlanadi'],['❄','Salqin joyda saqlang'],['✓','Sifat kafolati']].forEach((it,i)=>{
+    o.icons.forEach((it,i)=>{
       const cx=150+i*229, cy=885;
       x.fillStyle='rgba(255,255,255,.95)'; x.beginPath(); x.arc(cx,cy,34,0,Math.PI*2); x.fill();
-      x.fillStyle='#0f7a3a'; x.font='700 36px Arial'; x.fillText(it[0],cx,cy+12);
+      x.fillStyle=o.ink; x.font='700 36px Arial'; x.fillText(it[0],cx,cy+12);
       x.fillStyle='#fff'; x.font='700 17px Manrope, Arial'; x.fillText(it[1],cx,cy+64);
     });
     [[0,CR1-OY+4],[CR2-OY-4,TH]].forEach(([y0,y1])=>{
@@ -841,7 +837,12 @@ const bagOk=safe(function bagScene(){
       x.fillStyle=sg; x.fillRect(0,y0,TW,y1-y0);
       x.fillStyle='rgba(0,0,0,.12)'; for(let y=y0;y<y1;y+=7) x.fillRect(0,y,TW,2);
     });
-    const t=new THREE.CanvasTexture(c); t.encoding=THREE.sRGBEncoding; return t;
+    const t=new THREE.CanvasTexture(c); t.encoding=THREE.sRGBEncoding; t.anisotropy=maxAniso; return t;
+  }
+  const IC_STD=[['♻','Qayta ishlanadi'],['❄','Salqin joyda saqlang'],['✓','Sifat kafolati']];
+  function semBackTexture(){
+    return makeBack({bg:['#14a650','#22c463'],ink:'#0f7a3a',accent:'#c62828',title:'SEMICHKA',sub:'DUBAI NUTS',badge:['100%','TABIIY'],
+      lines:["Qovurilgan kungaboqar urug'i","Tarkibi: kungaboqar urug'i, tuz",'Energiya qiymati: 580 kkal / 100 g','Saqlash: quruq, salqin joyda','Netto: 250 g'],icons:IC_STD});
   }
   const semFrontTex=new THREE.TextureLoader().load(window.SEMICHKA_TEX || 'img/semichka-tex.jpg');
   semFrontTex.encoding=THREE.sRGBEncoding; semFrontTex.anisotropy=maxAniso;
@@ -924,20 +925,22 @@ const bagOk=safe(function bagScene(){
   const PRODUCTS=[
     {name:'Muzqaymoq · Sizning Brendingiz', kind:'pouch', content:'bar', sx:.55, pile:0x1d0b08},
     {name:'Semichka · Dubai Nuts', kind:'pouch', content:'seed', front:semFrontTex, back:semBackTex, pile:0x151208},
-    {name:'TAZAR · kir yuvish kukuni', kind:'pouch', content:'grain', img:'tazar', colors:[0xffffff,0xffc2dc,0x9fd8ff], pile:0xe9d3e0, gs:.075},
-    {name:'ASLIZAR · Shashlik uchun dust', kind:'pouch', content:'grain', img:'shashlik', colors:[0x8a3b12,0xb5541c,0x5e2a10], pile:0x2a1308, gs:.08},
+    {name:'TAZAR · kir yuvish kukuni', kind:'pouch', content:'grain', img:'tazar', backMk:()=>makeBack({bg:['#2a9fd6','#59c3f0'],ink:'#1672a8',accent:'#e0457b',title:'TAZAR',sub:'KIR YUVISH KUKUNI',badge:['400','GRAMM'],tsz:84,text:'#222',
+        lines:['Oq va rangli matolar uchun','Qo\'llash: 1 o\'lchov / 5 L suv','Ko\'zga tegishidan saqlang','Quruq joyda saqlang','Netto: 400 g'],icons:[['♻','Qayta ishlanadi'],['!','Bolalardan uzoqda'],['✓','Sifat kafolati']]}), colors:[0xffffff,0xffc2dc,0x9fd8ff], pile:0xe9d3e0, gs:.075},
+    {name:'ASLIZAR · Shashlik uchun dust', kind:'pouch', content:'grain', img:'shashlik', backMk:()=>makeBack({bg:['#15110d','#2a2118'],ink:'#d4af37',accent:'#b5541c',badgeBg:'#2a1308',title:'ASLIZAR',sub:'SHASHLIK ZIRAVORI',badge:['1','KG'],tsz:80,deco:'rgba(212,175,55,.8)',
+        lines:['Go\'sht va tovuq shashligi uchun','Go\'sht ustiga sepib 1-2 soat qo\'ying','Quruq, salqin joyda saqlang','Ochilgach zich yoping','Netto: 1 kg'],icons:IC_STD}), colors:[0x8a3b12,0xb5541c,0x5e2a10], pile:0x2a1308, gs:.08},
     {name:'LIADER · Qora choy', kind:'pouch', content:'leaf', img:'liader', back:'liaderback', colors:[0x2b2418,0x3a3220,0x1f1a10], pile:0x17120a, gs:.07},
-    {name:'Vellora · Sweet water', kind:'bottle', img:'vellora', lw:368, lh:545, labelH:1.9, labelY:-.55,
+    {name:'Vellora · Sweet water', kind:'bottle', bi:{bg:'#1e5fa8',ink:'#1e5fa8',ac:'#2aa5e8',t:'VELLORA',s:'SWEET WATER',l:['Ichimlik suvi, shirin','Hajmi: 5 L','Quyoshdan uzoqda saqlang','Ochilgach 3 kun ichida iching']}, img:'vellora', lw:368, lh:545, labelH:1.9, labelY:-.55,
       body:0x6fb4ff, clear:true, cap:0x1a2a9a, handle:true, liquid:0x8fcaff},
-    {name:'CRYSTAL · Antifreeze', kind:'bottle', img:'crystal', lw:296, lh:614, labelH:2.1, labelY:-.55,
+    {name:'CRYSTAL · Antifreeze', kind:'bottle', bi:{bg:'#222',ink:'#d0161c',ac:'#444',t:'CRYSTAL',s:'ANTIFREEZE',l:['Sovutish suyuqligi','Hajmi: 1 L','Zaharli! Ichmang','Bolalardan uzoqda saqlang']}, img:'crystal', lw:296, lh:614, labelH:2.1, labelY:-.55,
       body:0xf1f1f5, clear:false, cap:0xd0161c, handle:false, liquid:0xe0202a},
-    {name:'MORS · Barbaris 2 L', kind:'bottle', img:'morslab', lw:402, lh:324, labelH:1.95, labelY:-.45,
+    {name:'MORS · Barbaris 2 L', kind:'bottle', bi:{bg:'#5a1018',ink:'#7a1520',ac:'#c8a020',t:'MORS',s:'BARBARIS',l:['Barbaris ichimligi','Hajmi: 2 L','Salqin joyda saqlang','Ochilgach muzlatgichda saqlang']}, img:'morslab', lw:402, lh:324, labelH:1.95, labelY:-.45,
       body:0xc8c8d0, clear:true, cap:0x555560, handle:false, liquid:0xa3111e},
-    {name:"Qo'qon · Barbaris gaz voda", kind:'bottle', img:'qoqonlab', lw:362, lh:475, labelH:2.4, labelY:-.55,
+    {name:"Qo'qon · Barbaris gaz voda", kind:'bottle', bi:{bg:'#8a1a1a',ink:'#b01c1c',ac:'#e87a10',t:"QO'QON",s:'BARBARIS GAZ VODA',l:['Gazlangan ichimlik','Hajmi: 1,5 L','Salqin joyda saqlang','Ochilgach muzlatgichda saqlang']}, img:'qoqonlab', lw:362, lh:475, labelH:2.4, labelY:-.55,
       body:0xff8a8a, clear:true, cap:0xff6a00, handle:false, liquid:0xe8222c},
-    {name:'TOT · Provansal mayonez', kind:'bottle', img:'totlab', lw:390, lh:566, labelH:2.3, labelY:-.55,
+    {name:'TOT · Provansal mayonez', kind:'bottle', bi:{bg:'#2f7a2f',ink:'#2f7a2f',ac:'#c0392b',t:'TOT',s:'PROVANSAL MAYONEZ',l:['Provansal mayonez','Netto: 900 ml','Ochilgach muzlatgichda saqlang','Qopqog\'ini mahkam yoping']}, img:'totlab', lw:390, lh:566, labelH:2.3, labelY:-.55,
       body:0xfafafa, clear:false, cap:0x2a3bd0, handle:false, liquid:0xfff3d0},
-    {name:'Toshkent · Qora choy', kind:'bottle', jar:true, img:'choylab', lw:742, lh:490, labelH:1.5, labelY:-.05,
+    {name:'Toshkent · Qora choy', kind:'bottle', jar:true, bi:{bg:'#7a1a1a',ink:'#a01c1c',ac:'#b8892b',t:'TOSHKENT',s:'QORA CHOY',l:['Qora barg choy','Quruq, salqin joyda saqlang','Ochilgach zich yoping','Namlikdan saqlang']}, img:'choylab', lw:742, lh:490, labelH:1.5, labelY:-.05,
       body:0x9fc4d8, op:.16, clear:true, cap:0xa8791f, handle:false, liquid:0x2a1d12}
   ];
   function loadImg(src,cb){ const im=new Image(); im.onload=()=>cb(im); im.src=src; }
@@ -958,6 +961,25 @@ const bagOk=safe(function bagScene(){
     loadImg(IMG[key],im=>{ c.getContext('2d').drawImage(im,0,0,w,h); t.needsUpdate=true; });
     return t;
   }
+  function backLabelTexture(P){                             // idish orqa yorlig'i: ma'lumot, shtrix-kod, QR
+    const W=480,H=Math.round(W*P.lh/P.lw), c=document.createElement('canvas'); c.width=W; c.height=H;
+    const x=c.getContext('2d'), I=P.bi, F=H>W*1.2?1.35:1;
+    x.fillStyle=I.bg; x.fillRect(0,0,W,H);
+    x.fillStyle='rgba(255,255,255,.96)'; x.beginPath(); x.roundRect?x.roundRect(14,14,W-28,H-28,18):x.rect(14,14,W-28,H-28); x.fill();
+    x.textAlign='center'; x.fillStyle=I.ink; x.font='italic 900 '+Math.round(W*.1*F)+'px Manrope, Arial'; x.fillText(I.t,W/2,H*.17);
+    x.fillStyle=I.ac; x.font='800 '+Math.round(W*.04*F)+'px Manrope, Arial'; x.fillText(I.s,W/2,H*.25);
+    x.fillStyle='#222'; x.font='600 '+Math.round(W*.034*F)+'px Manrope, Arial';
+    I.l.forEach((t,i)=>x.fillText(t,W/2,H*.35+i*W*.062*F));
+    let bx=W*.12, sd=7; x.fillStyle='#111'; const by=H*.7, bh=H*.14;
+    while(bx<W*.58){ sd=(sd*9301+49297)%233280; const w=2+sd%3; x.fillRect(bx,by,w,bh); bx+=w+2+sd%3; }
+    x.font='600 '+Math.round(W*.03*F)+'px Manrope, Arial'; x.fillText('4 780012 345699',W*.35,by+bh+W*.04);
+    const q=W*.2, cells=9, cs=q/cells, qx=W*.68, qy=by; sd=5; x.fillStyle='#111';
+    for(let i=0;i<cells;i++) for(let j=0;j<cells;j++){
+      const fin=(i<3&&j<3)||(i>cells-4&&j<3)||(i<3&&j>cells-4); sd=(sd*9301+49297)%233280;
+      if(fin? !((i===1&&j===1)||(i===cells-2&&j===1)||(i===1&&j===cells-2)) : sd%2) x.fillRect(qx+i*cs,qy+j*cs,cs-.5,cs-.5);
+    }
+    const t=new THREE.CanvasTexture(c); t.encoding=THREE.sRGBEncoding; t.anisotropy=maxAniso; return t;
+  }
   // 3D idish (butilka): qopqoq ochiladi, suyuqlik quyiladi, qopqoq yopiladi
   function makeBottleModel(P){
     const g=new THREE.Group();
@@ -973,6 +995,11 @@ const bagOk=safe(function bagScene(){
     const lab=new THREE.Mesh(new THREE.CylinderGeometry(R+.015,R+.015,lh,48,1,true,-arc/2,arc),
       new THREE.MeshStandardMaterial({map:labelTexture(P.img,P.lw,P.lh),roughness:.35,side:THREE.DoubleSide}));
     lab.position.y=P.labelY; g.add(lab);
+    if(P.bi){                                              // orqa yorliq (qarama-qarshi tomonda)
+      const bl=new THREE.Mesh(new THREE.CylinderGeometry(R+.015,R+.015,lh,48,1,true,-arc/2,arc),
+        new THREE.MeshStandardMaterial({map:backLabelTexture(P),roughness:.4,side:THREE.DoubleSide}));
+      bl.rotation.y=Math.PI; bl.position.y=P.labelY; g.add(bl);
+    }
     const capR=J?1.34:.43, capGeo=new THREE.CylinderGeometry(capR,capR,J?.4:.3,96,1);
     { const cp=capGeo.attributes.position;                  // qopqoq yon qirralari (knurling)
       for(let i=0;i<cp.count;i++){ const x=cp.getX(i), z=cp.getZ(i), r=Math.hypot(x,z);
@@ -1005,7 +1032,7 @@ const bagOk=safe(function bagScene(){
   }
   PRODUCTS.forEach((P,i)=>{
     if(P.kind==='bottle') P.model=makeBottleModel(P);
-    else if(!P.front && P.img){ P.front=artTexture(P.img,true,.8); P.back=artTexture(P.back||P.img,!!P.back,.5); }
+    else if(!P.front && P.img){ P.front=artTexture(P.img,true,.8); P.back=P.backMk?P.backMk():artTexture(P.back||P.img,!!P.back,.5); }
   });
   PRODUCTS[0].front=frontTex; PRODUCTS[0].back=backTex;
   let cur=0;
