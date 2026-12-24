@@ -729,12 +729,9 @@ const bagOk=safe(function bagScene(){
     x.fillStyle='#4a1a14'; x.fillRect(0,0,TW,TH);
     const img=new Image();
     img.onload=()=>{
-      // fon: rasmning xiralashtirilgan, cho'zilgan nusxasi
-      x.save(); x.filter='blur(22px) brightness(.8)';
-      x.drawImage(img,95,95,470,1040,-30,-30,TW+60,TH+60); x.restore();
-      // markazda: rasmning o'zi (tikuvlar orasi; oq chekkalarsiz)
-      const y0=CR1-OY, y1=CR2-OY, h=y1-y0, w=h*470/1040;
-      x.drawImage(img,95,95,470,1040,(TW-w)/2,y0,w,h);
+      // dizaynning o'zi (tikuvlar orasi; oq chekkalarsiz). Qop ensizroq qilingan (SX), shuning uchun butun kenglikka
+      const y0=CR1-OY, y1=CR2-OY;
+      x.drawImage(img,95,95,470,1040,0,y0,TW,y1-y0);
       goldSeams(x);
       t.needsUpdate=true;
     };
@@ -762,7 +759,12 @@ const bagOk=safe(function bagScene(){
     while(bx<TW/2+120){ seed=(seed*9301+49297)%233280; const w=2+seed%5; x.fillRect(bx,670,w,80); bx+=w+2+seed%4; }
     x.font='600 18px Manrope, Arial'; x.fillText('4 780012 345678',TW/2,775);
     goldSeams(x);
-    const t=new THREE.CanvasTexture(c); t.encoding=THREE.sRGBEncoding; return t;
+    const t=new THREE.CanvasTexture(c); t.encoding=THREE.sRGBEncoding;
+    // asl dizaynning orqa tomoni (o'ng yarmi)
+    const img=new Image();
+    img.onload=()=>{ x.drawImage(img,666,95,428,1040,0,CR1-OY,TW,CR2-CR1); goldSeams(x); t.needsUpdate=true; };
+    img.src=window.MOROJNA_IMG||'img/morojna.jpg';
+    return t;
   }
 
   const maxAniso=renderer.capabilities.getMaxAnisotropy();
@@ -891,7 +893,7 @@ const bagOk=safe(function bagScene(){
   /* =====================  MAHSULOTLAR SLAYDERI  ===================== */
   const IMG=window.PRODUCTS_IMG||{};
   const PRODUCTS=[
-    {name:'Muzqaymoq · Sizning Brendingiz', kind:'pouch', content:'bar', pile:0x1d0b08},
+    {name:'Muzqaymoq · Sizning Brendingiz', kind:'pouch', content:'bar', sx:.55, pile:0x1d0b08},
     {name:'Semichka · Dubai Nuts', kind:'pouch', content:'seed', front:semFrontTex, back:semBackTex, pile:0x151208},
     {name:'TAZAR · kir yuvish kukuni', kind:'pouch', content:'grain', img:'tazar', colors:[0xffffff,0xffc2dc,0x9fd8ff], pile:0xe9d3e0, gs:.075},
     {name:'ASLIZAR · Shashlik uchun dust', kind:'pouch', content:'grain', img:'shashlik', colors:[0x8a3b12,0xb5541c,0x5e2a10], pile:0x2a1308, gs:.08},
@@ -1063,6 +1065,7 @@ const bagOk=safe(function bagScene(){
         }
       });
     }
+    bag.scale.x=P.sx||1;
     seeds.forEach(s=>s.visible=(cur===0));
     slName.textContent=P.name;
     shelfBtns.forEach((b,k)=>b.classList.toggle('on',k===cur));
