@@ -806,6 +806,35 @@ const bagOk=safe(function bagScene(){
     x.fillStyle='#222'; x.font='600 25px Manrope, Arial';
     ['Qovurilgan kungaboqar urug\'i','Tarkibi: kungaboqar urug\'i, tuz','Energiya qiymati: 580 kkal / 100 g','Saqlash: quruq, salqin joyda','Netto: 250 g']
       .forEach((s,i)=>x.fillText(s,TW/2,460+i*44));
+    // yuqori yashil qism: urug'lar va "100% tabiiy" nishoni
+    const seed1=(cx,cy,r,sc)=>{ x.save(); x.translate(cx,cy); x.rotate(r); x.fillStyle='rgba(255,255,255,.9)';
+      x.beginPath(); x.ellipse(0,0,15*sc,34*sc,0,0,Math.PI*2); x.fill();
+      x.fillStyle='rgba(30,30,30,.55)'; x.beginPath(); x.ellipse(0,0,4*sc,28*sc,0,0,Math.PI*2); x.fill(); x.restore(); };
+    [[80,130,.6],[150,190,-.4],[225,120,.9],[540,135,-.7],[620,195,.5],[690,125,-.9],[40,215,.2],[715,215,-.3]].forEach(a=>seed1(a[0],a[1],a[2],1.1));
+    x.fillStyle='#d4af37'; x.beginPath(); x.arc(TW/2,168,58,0,Math.PI*2); x.fill();
+    x.fillStyle='#0f7a3a'; x.beginPath(); x.arc(TW/2,168,48,0,Math.PI*2); x.fill();
+    x.fillStyle='#fff'; x.font='900 34px Manrope, Arial'; x.fillText('100%',TW/2,170);
+    x.font='800 15px Manrope, Arial'; x.fillText('TABIIY',TW/2,194);
+    // shtrix-kod va QR
+    x.fillStyle='#fff'; x.fillRect(140,668,330,110);
+    let bx=152, sd=7; x.fillStyle='#111';
+    while(bx<456){ sd=(sd*9301+49297)%233280; const w=2+sd%4; x.fillRect(bx,676,w,70); bx+=w+2+sd%4; }
+    x.font='600 17px Manrope, Arial'; x.fillStyle='#111'; x.fillText('4 780012 345682',305,768);
+    const qx=500, qy=668, qs=110, cells=11, cs=qs/cells; sd=3;
+    x.fillStyle='#111';
+    for(let i=0;i<cells;i++) for(let j=0;j<cells;j++){
+      const fin=(i<3&&j<3)||(i>cells-4&&j<3)||(i<3&&j>cells-4);
+      sd=(sd*9301+49297)%233280;
+      if(fin? !((i===1&&j===1)||(i===cells-2&&j===1)||(i===1&&j===cells-2)) : sd%2) x.fillRect(qx+i*cs,qy+j*cs,cs-.5,cs-.5);
+    }
+    // pastki yashil qism: belgilar
+    x.textBaseline='alphabetic';
+    [['♻','Qayta ishlanadi'],['❄','Salqin joyda saqlang'],['✓','Sifat kafolati']].forEach((it,i)=>{
+      const cx=150+i*229, cy=885;
+      x.fillStyle='rgba(255,255,255,.95)'; x.beginPath(); x.arc(cx,cy,34,0,Math.PI*2); x.fill();
+      x.fillStyle='#0f7a3a'; x.font='700 36px Arial'; x.fillText(it[0],cx,cy+12);
+      x.fillStyle='#fff'; x.font='700 17px Manrope, Arial'; x.fillText(it[1],cx,cy+64);
+    });
     [[0,CR1-OY+4],[CR2-OY-4,TH]].forEach(([y0,y1])=>{
       const sg=x.createLinearGradient(0,0,TW,0);
       sg.addColorStop(0,'#9aa1a8'); sg.addColorStop(.3,'#eef1f4'); sg.addColorStop(.6,'#b7bdc3'); sg.addColorStop(1,'#e3e7ea');
