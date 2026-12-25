@@ -19,7 +19,7 @@
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"Etiketka — yorliq va qadoqlar chop etish",
  "url":"https://batoprintuz-del.github.io/etiketka-3d/","image":"https://batoprintuz-del.github.io/etiketka-3d/img/morojna.jpg",
  "telephone":["+998912000507","+998954000507"],"address":{"@type":"PostalAddress","addressLocality":"Toshkent","addressCountry":"UZ"},
- "openingHours":"Mo-Sa 09:00-22:00","sameAs":["https://t.me/label_uzni"]}
+ "geo":{"@type":"GeoCoordinates","latitude":41.218482,"longitude":69.330625},"hasMap":"https://maps.google.com/maps?q=41.218482,69.330625&z=16","openingHours":"Mo-Fr 09:00-22:00","sameAs":["https://t.me/label_uzni"]}
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff5b8a'/%3E%3Cstop offset='1' stop-color='%234fd1ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='4' y='4' width='24' height='24' rx='7' fill='url(%23g)' transform='rotate(12 16 16)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -198,6 +198,10 @@
   .ci{display:flex;gap:14px;align-items:center;padding:18px;border-radius:16px;background:var(--card);border:1px solid var(--line);transition:.2s}
   .ci:hover{border-color:var(--accent2);transform:translateX(6px)}
   .ci .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(79,209,255,.12);font-size:20px}
+  .map-box{position:relative;margin-top:28px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--card)}
+  .map-box iframe{display:block;width:100%;height:360px;border:0;filter:invert(.9) hue-rotate(180deg) saturate(.7)}
+  .map-go{position:absolute;left:16px;bottom:16px}
+  @media (max-width:520px){.map-box iframe{height:300px}.map-go{left:16px;right:16px;justify-content:center}}
   .open-b{display:inline-block;margin-left:10px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;vertical-align:middle}
   .open-b.on{background:rgba(61,220,151,.15);color:#3ddc97}
   .open-b.off{background:rgba(255,91,138,.15);color:#ff5b8a}
@@ -542,7 +546,7 @@
       <details><summary>Maketni o'zingiz tayyorlaysizmi?</summary><p>Ha. Qadoq dizayni, bosma va 3D vizualizatsiyani biz tayyorlaymiz. Maketingiz tayyor bo'lsa, uni tekshirib, bosmaga moslab beramiz.</p></details>
       <details><summary>Qanday qadoq va yorliq turlari bor?</summary><p>Flow-pack, Doy-pack (stend-up, zip-lock), PET idish va kanistr yorliqlari, stiker, rulondagi etiketka va karton quti. Galereyadagi ishlarimizni ko'rib chiqing.</p></details>
       <details><summary>Qadoq qanday ko'rinishini oldindan ko'ra olamanmi?</summary><p>Ha, maket tasdiqlanishidan oldin uni 3D ko'rinishda ko'rsatamiz — tayyor qadoq tokchada qanday ko'rinishini oldindan ko'rasiz.</p></details>
-      <details><summary>Siz bilan qanday bog'lanaman?</summary><p>Telegram: @label_uzni yoki telefon: +998 91 200 05 07, +998 95 400 05 07. Ish vaqti: dushanba–shanba, 9:00–22:00, Toshkent.</p></details>
+      <details><summary>Siz bilan qanday bog'lanaman?</summary><p>Telegram: @label_uzni yoki telefon: +998 91 200 05 07, +998 95 400 05 07. Ish vaqti: dushanba–juma, 9:00–22:00, Toshkent.</p></details>
     </div>
   </div>
 </section>
@@ -559,8 +563,8 @@
       <div class="contact-info reveal">
         <a class="ci" href="tel:+998912000507"><div class="ic">📞</div><div><small>Telefon</small><b>+998 91 200 05 07</b></div></a>
         <a class="ci" href="tel:+998954000507"><div class="ic">📱</div><div><small>Telefon</small><b>+998 95 400 05 07</b></div></a>
-        <div class="ci"><div class="ic">📍</div><div><small>Manzil</small><b>Toshkent shahri</b></div></div>
-        <div class="ci"><div class="ic">⏰</div><div><small>Ish vaqti</small><b>Du–Sha, 9:00–22:00</b><span class="open-b" id="openB"></span></div></div>
+        <a class="ci" href="https://maps.google.com/maps?q=41.218482,69.330625&ll=41.218482,69.330625&z=16" target="_blank" rel="noopener"><div class="ic">📍</div><div><small>Manzil</small><b>Toshkent shahri · xaritada ko'rish</b></div></a>
+        <div class="ci"><div class="ic">⏰</div><div><small>Ish vaqti</small><b>Du–Ju, 9:00–22:00</b><span class="open-b" id="openB"></span></div></div>
       </div>
       <form class="panel reveal" id="orderForm">
         <div><label for="fName">Ismingiz</label><input type="text" id="fName" name="name" autocomplete="name" required></div>
@@ -568,6 +572,11 @@
         <div><label for="fMsg">Izoh</label><textarea id="fMsg" placeholder="Qanday etiketka kerak?"></textarea></div>
         <button class="btn btn-primary" type="submit" style="justify-content:center">Yuborish</button>
       </form>
+    </div>
+    <div class="map-box reveal">
+      <iframe title="Etiketka manzili xaritada" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
+        src="https://maps.google.com/maps?q=41.218482,69.330625&z=16&output=embed"></iframe>
+      <a class="btn btn-primary map-go" href="https://www.google.com/maps/dir/?api=1&destination=41.218482,69.330625" target="_blank" rel="noopener">📍 Yo'nalish olish</a>
     </div>
   </div>
 </section>
@@ -1795,12 +1804,12 @@ document.getElementById('orderForm').addEventListener('submit',e=>{
   requestAnimationFrame(frame);
 })();
 
-/* "Hozir ochiq / yopiq" belgisi (Toshkent vaqti bo'yicha, Du-Sha 9:00-22:00) */
+/* "Hozir ochiq / yopiq" belgisi (Toshkent vaqti bo'yicha, Du-Ju 9:00-22:00) */
 safe(function openNow(){
   const el=document.getElementById('openB'); if(!el) return;
   function upd(){
     const t=new Date(Date.now()+new Date().getTimezoneOffset()*60000+5*3600000);   // UTC+5
-    const d=t.getDay(), m=t.getHours()*60+t.getMinutes(), open=d>=1&&d<=6&&m>=540&&m<1320;
+    const d=t.getDay(), m=t.getHours()*60+t.getMinutes(), open=d>=1&&d<=5&&m>=540&&m<1320;
     el.className='open-b '+(open?'on':'off'); el.textContent=open?'Hozir ochiq':'Hozir yopiq';
   }
   upd(); setInterval(upd,60000);
